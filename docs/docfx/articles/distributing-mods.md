@@ -46,6 +46,10 @@ Compiler-built IL2CPP mods require compatible generations of `S1Interop.Runtime.
 
 If distributing a compiler-built library to other developers, preserve its `.s1interop/authoring` directory alongside the IL2CPP DLL. The compiler verifies those metadata companions against the library hash. Players do not need the authoring directory.
 
+## Licensing
+
+`S1Interop.Runtime.dll` and everything S1Interop generates into your mod are licensed under MIT-0 (MIT No Attribution), so you can choose any license for your mod, including a closed-source one, and you do not need to include an S1Interop license notice. The GPL covers only the S1Interop tools themselves. See [Licensing](https://github.com/ifBars/S1Interop/blob/main/LICENSING.md).
+
 ## Report a compatibility problem
 
 Include the S1Interop version, selected configuration, game branch/version, MelonLoader version, first relevant error, and a small source example. Remove personal paths and credentials from logs. Keep proprietary binaries local.

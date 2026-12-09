@@ -27,6 +27,8 @@
 
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE-MIT-0" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSING.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

@@ -10,4 +10,4 @@ It's still experimental. Check [what works and what's missing](https://ifbars.gi
 
 [Documentation](https://ifbars.github.io/S1Interop/) · [Advanced](docs/docfx/articles/advanced.md) · [Contributing](docs/CONTRIBUTING.md)
 
-[GPL-3.0-only](LICENSE)
+The tools are [GPL-3.0-only](LICENSE). The runtime library and everything S1Interop generates into your mod are [MIT-0](LICENSE-MIT-0), so your mod can use any license. See [Licensing](LICENSING.md).

@@ -68,6 +68,8 @@ Update the page that owns a procedure rather than duplicating instructions. Keep
 
 Use a scoped conventional commit, such as `fix(compiler): preserve native array aliases`.
 
+Contributions are licensed under GPL-3.0-only. Any part that becomes runtime library code, generated output, or project scaffolding is also licensed under MIT-0 (MIT No Attribution); see [Licensing](https://github.com/ifBars/S1Interop/blob/main/LICENSING.md). Keep that split in mind when adding code that the compiler, generators, or scaffolders emit into user projects.
+
 In the pull request, explain the behavior change and the relevant verification. Identify runtime checks you could not perform. Include documentation updates when commands, outputs, or supported behavior change.
 
 ## Publish a release
