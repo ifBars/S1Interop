@@ -28,6 +28,8 @@
   <ItemGroup>
     <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE-MIT-0" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSING.md" Pack="true" PackagePath="\" />
     <None Include="build\S1Interop.Generators.props" Pack="true" PackagePath="build" />
     <None Include="build\S1Interop.Generators.targets" Pack="true" PackagePath="build" />
   </ItemGroup>

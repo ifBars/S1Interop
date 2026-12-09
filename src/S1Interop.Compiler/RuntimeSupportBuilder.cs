@@ -55,7 +55,14 @@ internal static class RuntimeSupportBuilder
                 }
             }
             """, parse, "S1Interop.Runtime.Contract.g.cs", Encoding.UTF8, token);
-        var compilation = CSharpCompilation.Create(AssemblyName, trees.Append(guard), target.References,
+        // Identifies the redistributed DLL's license for anyone inspecting it. It stays outside the contract
+        // signature so notice wording never changes the runtime ABI generation.
+        var notice = CSharpSyntaxTree.ParseText("""
+            [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 ifBars. Licensed under MIT-0.")]
+            [assembly: System.Reflection.AssemblyMetadata("License", "MIT-0")]
+            [assembly: System.Reflection.AssemblyMetadata("LicenseUrl", "https://github.com/ifBars/S1Interop/blob/main/LICENSE-MIT-0")]
+            """, parse, "S1Interop.Runtime.License.g.cs", Encoding.UTF8, token);
+        var compilation = CSharpCompilation.Create(AssemblyName, trees.Append(guard).Append(notice), target.References,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: OptimizationLevel.Release,
                 deterministic: true, allowUnsafe: true));
         using var output = new MemoryStream();

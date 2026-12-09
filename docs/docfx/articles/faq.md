@@ -26,6 +26,10 @@ Players install the mod DLL for their runtime and its dependencies. Compiler-bui
 
 See [Test and distribute a mod](distributing-mods.md) for archive contents.
 
+## Does the GPL apply to my mod?
+
+No. The GPL covers the S1Interop tools. `S1Interop.Runtime.dll` and everything S1Interop generates into your mod are licensed under MIT-0 (MIT No Attribution), so you can choose any license for your mod without adding attribution. See [Licensing](https://github.com/ifBars/S1Interop/blob/main/LICENSING.md).
+
 ## Can I use S1API or another library?
 
 Yes, when its dependency APIs are compatible with your compiler build. Adding compiler imports to a mod does not automatically adapt prebuilt libraries.
