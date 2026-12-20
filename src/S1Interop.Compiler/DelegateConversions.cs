@@ -98,6 +98,14 @@ internal sealed class DelegateConversions(SemanticModel model, MetadataSymbolMap
 
     private INamedTypeSymbol? ExpectedSlot(ExpressionSyntax expression) => expression.Parent switch
     {
+        // A user-defined operator takes its operand like a method argument: `list += callback` on a game type with
+        // `operator +(List, Action)` must share one cached native delegate with the matching `-=`.
+        AssignmentExpressionSyntax assignment when assignment.Right == expression &&
+            model.GetOperation(assignment) is ICompoundAssignmentOperation { OperatorMethod: { Parameters.Length: 2 } method } =>
+            TargetParameter(method.Parameters[1]),
+        BinaryExpressionSyntax binary when
+            model.GetOperation(binary) is IBinaryOperation { OperatorMethod: { Parameters.Length: 2 } method } =>
+            TargetParameter(method.Parameters[binary.Left == expression ? 0 : 1]),
         AssignmentExpressionSyntax assignment when assignment.Right == expression =>
             InferExpression(assignment.Left, new HashSet<ISymbol>(SymbolEqualityComparer.Default)),
         ArgumentSyntax argument when model.GetOperation(argument) is IArgumentOperation { Parameter: { } parameter } =>

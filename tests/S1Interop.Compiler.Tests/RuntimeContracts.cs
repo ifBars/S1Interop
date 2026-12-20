@@ -23,6 +23,16 @@ internal static class RuntimeContracts
             }
         }
         namespace ScheduleOne.Testing {
+            // A game type that takes callbacks through user-defined operators instead of an event.
+            public class CallbackList {
+                private readonly System.Collections.Generic.List<System.Action> callbacks = new();
+                public void InvokeAll() { foreach (var callback in callbacks.ToArray()) callback(); }
+                public static CallbackList operator +(CallbackList list, System.Action callback) { list.callbacks.Add(callback); return list; }
+                public static CallbackList operator -(CallbackList list, System.Action callback) { list.callbacks.Remove(callback); return list; }
+            }
+            public static class CallbackHost { public static CallbackList Minute = new CallbackList(); }
+        }
+        namespace ScheduleOne.Testing {
             public static class ScalarStore {
                 public static System.Collections.Generic.List<int> Numbers = new() { 3, 1, 2 };
                 public static System.Collections.Generic.List<string> Words = new() { "first" };
@@ -381,6 +391,23 @@ internal static class RuntimeContracts
             public class ScalarCollectionShadowActor : Actor { public new int ReflectionScores { get; set; } = 31; }
             public class Customer : Actor { }
             public class KeyActor : Actor { public int Key { get; set; } }
+        }
+        namespace Il2CppScheduleOne.Testing
+        {
+            public class CallbackList : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+            {
+                private readonly System.Collections.Generic.List<Il2CppSystem.Action> callbacks = new();
+                public void InvokeAll() { foreach (var callback in callbacks.ToArray()) callback.Invoke(); }
+                public static CallbackList operator +(CallbackList list, Il2CppSystem.Action callback) { list.callbacks.Add(callback); return list; }
+                // IL2CPP compares native delegate identity, so a freshly converted equal callback is not removed.
+                public static CallbackList operator -(CallbackList list, Il2CppSystem.Action callback)
+                {
+                    int index = callback is null ? -1 : list.callbacks.FindLastIndex(existing => existing.Pointer == callback.Pointer);
+                    if (index >= 0) list.callbacks.RemoveAt(index);
+                    return list;
+                }
+            }
+            public static class CallbackHost { public static CallbackList Minute { get; set; } = new CallbackList(); }
         }
         namespace Il2CppScheduleOne.Testing
         {

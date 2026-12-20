@@ -2901,6 +2901,50 @@ var tests = new (string Name, Action Test)[]
             }
         }
         """, 1)),
+    ("NativeContractOperatorRemovalComparesIdentity", () => {
+        // Guards the contract itself: the implicit native conversion compiles and silently fails to remove.
+        var native = CompilationSupport.Create("Probe", """
+            using Il2CppScheduleOne.Testing;
+            public static class Probe {
+                public static int Run() {
+                    int calls = 0;
+                    System.Action callback = () => calls++;
+                    var list = new CallbackList();
+                    list += callback;
+                    list -= callback;
+                    list.InvokeAll();
+                    return calls;
+                }
+            }
+            """, CompilationSupport.PlatformReferences.Add(Contracts.NativeReference));
+        Assert(Execute(native, Contracts.NativeBytes) == 1, "Native operator removal must compare native delegate identity.");
+    }),
+    ("UserDefinedOperatorDelegateOperandSharesCachedConversion", () => Verify("""
+        using ScheduleOne.Testing;
+        public static class Probe {
+            static int calls;
+            static void Hit() { calls += 100; }
+            public static int Run() {
+                calls = 0;
+                System.Action callback = () => calls++;
+                var list = new CallbackList();
+                list += callback;
+                list.InvokeAll();
+                list -= callback;
+                list.InvokeAll();
+                // A static member slot, the binary form and a method group.
+                CallbackHost.Minute += Hit;
+                CallbackHost.Minute.InvokeAll();
+                CallbackHost.Minute = CallbackHost.Minute - Hit;
+                CallbackHost.Minute.InvokeAll();
+                list = list + callback;
+                list.InvokeAll();
+                list = list - callback;
+                list.InvokeAll();
+                return calls;
+            }
+        }
+        """, 102)),
     ("UnityActionVariableAndLambdaInvocation", () => Verify("""
         using UnityEngine.Events;
         public static class Probe {
