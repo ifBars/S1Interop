@@ -14,6 +14,12 @@ Run `dotnet tool run s1interop -- doctor .` and check both paths in the ignored 
 
 Doctor checks local reference availability. The build's installation verifier checks game versions and native generation provenance. Preserve the exact failure and correct the installation pair rather than bypassing verification.
 
+## A prebuilt library fails in the native build
+
+`S1C910` means a declared `S1InteropNativeReference` cannot stand in for its authoring reference. The message names the cause: the file is missing, no reference with the same file name exists for authoring, the same file was given for both roles, or the two builds have different versions. Reference the library's Mono build normally, declare its IL2CPP build, and take both from one release.
+
+`CS7069` naming a game type at a call into a prebuilt library means the IL2CPP compilation still sees the library's Mono build. Declare its IL2CPP build as shown in [prebuilt libraries with two builds](compiler-adoption.md#prebuilt-libraries-with-two-builds).
+
 ## Ordinary game source fails in the native build
 
 Compiler projects should keep their ordinary `ScheduleOne.*` imports. Verify that the project imports both compiler build files and builds through its pinned tool. Keep your ordinary author source and report unsupported compiler operations with a small reproducer.

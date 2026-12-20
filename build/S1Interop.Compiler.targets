@@ -103,7 +103,36 @@
     </ItemGroup>
   </Target>
 
-  <Target Name="S1InteropLowerSources" BeforeTargets="CoreCompile" DependsOnTargets="ResolveReferences"
+  <!-- A native reference replaces the same-named reference in the IL2CPP compilation only. That reference stays
+       the authoring surface, as it already is for the Mono output and the IDE. Use it for a prebuilt library that
+       ships separate Mono and IL2CPP builds whose public signatures name game types. -->
+  <Target Name="S1InteropPairNativeReferences" DependsOnTargets="ResolveReferences"
+    Condition="'$(S1InteropCompilerRuntime)'=='Il2Cpp' and '$(DesignTimeBuild)'!='true'">
+    <ItemGroup>
+      <_S1CompilerAuthorReference Include="@(ReferencePath)" Exclude="@(_S1CompilerPublicNativeAssembly)" />
+      <_S1CompilerAuthorReference Include="@(_S1CompilerPublicMonoAssembly)" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_S1CompilerNativeReferenceNames>;@(S1InteropNativeReference->'%(Filename)');</_S1CompilerNativeReferenceNames>
+    </PropertyGroup>
+    <ItemGroup Condition="'@(S1InteropNativeReference)'!=''">
+      <_S1CompilerPairedReference Include="@(ReferencePath)"
+        Condition="$([System.String]::Copy('$(_S1CompilerNativeReferenceNames)').Contains(';%(ReferencePath.Filename);'))" />
+      <_S1CompilerPairedRefAssembly Include="@(ReferencePathWithRefAssemblies)"
+        Condition="$([System.String]::Copy('$(_S1CompilerNativeReferenceNames)').Contains(';%(ReferencePathWithRefAssemblies.Filename);'))" />
+      <_S1CompilerPairedCopyLocal Include="@(ReferenceCopyLocalPaths)"
+        Condition="$([System.String]::Copy('$(_S1CompilerNativeReferenceNames)').Contains(';%(ReferenceCopyLocalPaths.Filename);'))" />
+      <ReferencePath Remove="@(_S1CompilerPairedReference)" />
+      <ReferencePath Include="@(S1InteropNativeReference->'%(FullPath)')" />
+      <ReferencePathWithRefAssemblies Remove="@(_S1CompilerPairedRefAssembly)" />
+      <ReferencePathWithRefAssemblies Include="@(S1InteropNativeReference->'%(FullPath)')" />
+      <!-- The authoring build and its symbols never belong beside an IL2CPP output. Set Private="true" to copy the native build. -->
+      <ReferenceCopyLocalPaths Remove="@(_S1CompilerPairedCopyLocal)" />
+      <ReferenceCopyLocalPaths Include="@(S1InteropNativeReference->'%(FullPath)')" Condition="'%(S1InteropNativeReference.Private)'=='true'" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="S1InteropLowerSources" BeforeTargets="CoreCompile" DependsOnTargets="ResolveReferences;S1InteropPairNativeReferences"
     Condition="'$(S1InteropCompilerRuntime)'=='Il2Cpp' and '$(DesignTimeBuild)'!='true'">
     <Error Code="S1C904" Condition="'$(S1InteropCompilerUseLocalTool)'!='true' and !Exists('$(S1InteropCompilerTool)')"
       Text="Build src/S1Interop.Cli/S1Interop.Cli.csproj in Release before building a compiler-enabled mod." />
@@ -112,14 +141,11 @@
     </PropertyGroup>
     <MakeDir Directories="$(_S1CompilerOutput)" />
     <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="$(_S1CompilerCommand) compiler verify-installations --mono-game-path &quot;$(MonoGamePath)&quot; --il2cpp-game-path &quot;$(Il2CppGamePath)&quot; --report &quot;$(_S1CompilerOutput)\versions.json&quot;" />
-    <ItemGroup>
-      <_S1CompilerAuthorReference Include="@(ReferencePath)" Exclude="@(_S1CompilerPublicNativeAssembly)" />
-      <_S1CompilerAuthorReference Include="@(_S1CompilerPublicMonoAssembly)" />
-    </ItemGroup>
     <WriteLinesToFile File="$(_S1CompilerOutput)\author-sources.list" Lines="@(Compile->'%(FullPath)')" Overwrite="true" Encoding="UTF-8" />
     <WriteLinesToFile File="$(_S1CompilerOutput)\author-references.list" Lines="@(_S1CompilerAuthorReference->'%(FullPath)')" Overwrite="true" Encoding="UTF-8" />
     <WriteLinesToFile File="$(_S1CompilerOutput)\target-references.list" Lines="@(ReferencePath->'%(FullPath)')" Overwrite="true" Encoding="UTF-8" />
-    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="$(_S1CompilerCommand) compiler lower --sources &quot;$(_S1CompilerOutput)\author-sources.list&quot; --author-references &quot;$(_S1CompilerOutput)\author-references.list&quot; --target-references &quot;$(_S1CompilerOutput)\target-references.list&quot; --output &quot;$(_S1CompilerOutput)\sources&quot; --assembly-name &quot;$(AssemblyName)&quot; --defines &quot;$(DefineConstants)&quot; --lang-version &quot;$(LangVersion)&quot; --nullable &quot;$(_S1CompilerNullable)&quot;" />
+    <WriteLinesToFile File="$(_S1CompilerOutput)\native-references.list" Lines="@(S1InteropNativeReference->'%(FullPath)')" Overwrite="true" Encoding="UTF-8" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="$(_S1CompilerCommand) compiler lower --sources &quot;$(_S1CompilerOutput)\author-sources.list&quot; --author-references &quot;$(_S1CompilerOutput)\author-references.list&quot; --target-references &quot;$(_S1CompilerOutput)\target-references.list&quot; --native-references &quot;$(_S1CompilerOutput)\native-references.list&quot; --output &quot;$(_S1CompilerOutput)\sources&quot; --assembly-name &quot;$(AssemblyName)&quot; --defines &quot;$(DefineConstants)&quot; --lang-version &quot;$(LangVersion)&quot; --nullable &quot;$(_S1CompilerNullable)&quot;" />
     <ReadLinesFromFile File="$(_S1CompilerOutput)\sources\sources.list">
       <Output TaskParameter="Lines" ItemName="_S1CompilerLoweredSource" />
     </ReadLinesFromFile>

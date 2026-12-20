@@ -32,7 +32,7 @@ No. The GPL covers the S1Interop tools. `S1Interop.Runtime.dll` and everything S
 
 ## Can I use S1API or another library?
 
-Yes, when its dependency APIs are compatible with your compiler build. Adding compiler imports to a mod does not automatically adapt prebuilt libraries.
+Yes, when its dependency APIs are compatible with your compiler build. Adding compiler imports to a mod does not automatically adapt prebuilt libraries. A library that ships a build per runtime, such as S1API, can be paired so each output compiles against the right one.
 
 [Existing-mod adoption](compiler-adoption.md) covers dependencies. [S1API and S1Interop](s1api-and-s1interop.md) explains their different responsibilities.
 

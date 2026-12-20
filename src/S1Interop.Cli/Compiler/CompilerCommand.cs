@@ -11,7 +11,7 @@ internal static class CompilerCommand
         if (args.Length == 0 || args is ["--help"])
         {
             Console.WriteLine("S1Interop experimental source compiler");
-            Console.WriteLine("s1interop compiler lower --sources <list> --author-references <list> --target-references <list> --output <directory> [--assembly-name <name>] [--defines <semicolon-list>] [--lang-version <version>] [--nullable <context>]");
+            Console.WriteLine("s1interop compiler lower --sources <list> --author-references <list> --target-references <list> --output <directory> [--native-references <list>] [--assembly-name <name>] [--defines <semicolon-list>] [--lang-version <version>] [--nullable <context>]");
             Console.WriteLine("Lists contain one absolute file path per line. Original source files are never edited.");
             Console.WriteLine("s1interop compiler verify-installations --mono-game-path <install> --il2cpp-game-path <install> [--report <json>]");
             Console.WriteLine("s1interop compiler prepare-references --references <list> --output <directory>");
@@ -45,6 +45,8 @@ internal static class CompilerCommand
                 SourceText.From(File.ReadAllText(path), Encoding.UTF8), parseOptions, path)).ToArray();
             string[] authorPaths = ReadFileList(Required(options, "author-references"));
             string[] targetPaths = ReadFileList(Required(options, "target-references"));
+            if (options.TryGetValue("native-references", out string? nativeList))
+                NativeReferencePairs.Validate(authorPaths, ReadFileList(nativeList));
             var repairPlans = EventRepairPreparation.Create(authorPaths, targetPaths);
             var authorReferences = AuthoringReferences.Resolve(authorPaths);
             var author = CSharpCompilation.Create(options.GetValueOrDefault("assembly-name", "Mod"), trees,
@@ -122,6 +124,11 @@ internal static class CompilerCommand
             Console.Error.WriteLine($"S1C908: {exception.Message}");
             return 2;
         }
+        catch (NativeReferenceException exception)
+        {
+            Console.Error.WriteLine($"S1C910: {exception.Message}");
+            return 2;
+        }
         catch (Exception exception) when (exception is ArgumentException or IOException or
                                          UnauthorizedAccessException or BadImageFormatException)
         {
@@ -134,7 +141,7 @@ internal static class CompilerCommand
     {
         var known = new HashSet<string>(StringComparer.Ordinal)
         {
-            "sources", "author-references", "target-references", "output", "assembly-name", "defines", "lang-version", "nullable"
+            "sources", "author-references", "target-references", "native-references", "output", "assembly-name", "defines", "lang-version", "nullable"
         };
         var result = new Dictionary<string, string>(StringComparer.Ordinal);
         for (int index = 0; index < args.Length; index += 2)

@@ -31,7 +31,26 @@ The new project includes C# files under its directory automatically. Keep unrela
 
 Keep the original mod entry point and Melon metadata. Leave out `bin`, `obj`, generated wrappers, and the original build scripts. The compiler imports already provide game, Unity, MelonLoader, and Harmony references.
 
-Use normal `ProjectReference` entries for libraries built through the compiler. Prebuilt libraries need compatible dependency APIs for each output. Keep `.s1interop/authoring` companions with compiler-built IL2CPP libraries distributed as binaries.
+Use normal `ProjectReference` entries for libraries built through the compiler. Keep `.s1interop/authoring` companions with compiler-built IL2CPP libraries distributed as binaries.
+
+### Prebuilt libraries with two builds
+
+A prebuilt library needs a compatible API for each output. When it ships one build per runtime and its public signatures name game types, reference the Mono build and declare the IL2CPP build beside it:
+
+```xml
+<ItemGroup>
+  <Reference Include="libs\mono\S1API.dll" Private="false" />
+  <S1InteropNativeReference Include="libs\il2cpp\S1API.dll" />
+</ItemGroup>
+```
+
+You keep writing against the Mono build. It is what the editor, the Mono output and source binding see. The IL2CPP compilation uses the declared build in its place, matched by file name. Take both files from the same release: they must have the same assembly name and version, or the build stops with `S1C910`.
+
+A library with one build for both runtimes, or whose public API never names a game type, needs only the normal reference.
+
+The declared build is not copied to your output unless you add `Private="true"`. Players still install the library's own release for their runtime.
+
+Pairing does not port the library. If a member is missing from the IL2CPP build, or its signature differs by more than the game types it names, the IL2CPP build reports a C# error at the call site.
 
 Start with unchanged author source. Both compiler outputs select existing `MONO` branches. Review `IL2CPP` and `!MONO` branches for independent features you need to bring into that author source. Framework symbols still follow the selected framework.
 
