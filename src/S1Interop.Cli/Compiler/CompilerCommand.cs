@@ -15,6 +15,7 @@ internal static class CompilerCommand
             Console.WriteLine("Lists contain one absolute file path per line. Original source files are never edited.");
             Console.WriteLine("s1interop compiler verify-installations --mono-game-path <install> --il2cpp-game-path <install> [--report <json>]");
             Console.WriteLine("s1interop compiler prepare-references --references <list> --output <directory>");
+            Console.WriteLine("s1interop compiler build-runtime --target-references <list> --output <file>");
             return 0;
         }
 
@@ -24,8 +25,10 @@ internal static class CompilerCommand
                 return InstallationVerification.Run(args[1..]);
             if (args[0] == "prepare-references")
                 return ReferencePreparation.Run(args[1..]);
+            if (args[0] == "build-runtime")
+                return RuntimeBuildCommand.Run(args[1..]);
             if (args[0] != "lower")
-                throw new ArgumentException($"Unknown command '{args[0]}'. Expected lower.");
+                throw new ArgumentException($"Unknown command '{args[0]}'. Expected lower, build-runtime, prepare-references, or verify-installations.");
 
             var options = ParseOptions(args[1..]);
             string outputDirectory = Path.GetFullPath(Required(options, "output"));
@@ -62,7 +65,7 @@ internal static class CompilerCommand
                 return 1;
             if (result.RuntimeAssembly.IsDefaultOrEmpty)
             {
-                Console.Error.WriteLine("S1C909: IL2CPP support metadata is missing. Regenerate the install's interop assemblies before lowering source.");
+                Console.Error.WriteLine(MissingSupportMetadata);
                 return 1;
             }
             if (repairPlans.Count != 0)
@@ -137,6 +140,9 @@ internal static class CompilerCommand
         }
     }
 
+    internal const string MissingSupportMetadata =
+        "S1C909: IL2CPP support metadata is missing. Regenerate the install's interop assemblies before lowering source.";
+
     private static Dictionary<string, string> ParseOptions(string[] args)
     {
         var known = new HashSet<string>(StringComparer.Ordinal)
@@ -159,7 +165,7 @@ internal static class CompilerCommand
         options.TryGetValue(key, out string? value) && !string.IsNullOrWhiteSpace(value)
             ? value : throw new ArgumentException($"Missing --{key}." );
 
-    private static string[] ReadFileList(string path)
+    internal static string[] ReadFileList(string path)
     {
         string listPath = Path.GetFullPath(path);
         string directory = Path.GetDirectoryName(listPath)!;
@@ -167,7 +173,7 @@ internal static class CompilerCommand
             .Select(line => Path.GetFullPath(line.Trim(), directory)).Distinct(PathComparer).ToArray();
     }
 
-    private static IEnumerable<MetadataReference> References(string list) =>
+    internal static IEnumerable<MetadataReference> References(string list) =>
         ReadFileList(list).Select(path => MetadataReference.CreateFromFile(path));
 
     private static string SafeName(string path)
