@@ -8,7 +8,7 @@ The `S1Interop` tool package provides one `s1interop` command, including the sou
 
 Compiler projects use Mono game metadata for authoring. IL2CPP builds also require the matching native installation and generated interop assemblies. Runtime selection chooses the output; it does not switch mod source to an IL2CPP conditional branch. Existing source selects `MONO` for both outputs. See [Source compiler](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for tested behaviors and unresolved compatibility gaps.
 
-The compiler starter does not depend on `S1Interop.Generators` or automatically deploy into a game. IL2CPP compiler outputs include the matching shared `S1Interop.Runtime.dll`. Follow the [distribution guide](https://github.com/ifBars/S1Interop/blob/main/docs/docfx/articles/distributing-mods.md) for files and placement.
+The compiler starter does not depend on `S1Interop.Generators` or automatically deploy into a game. IL2CPP compiler outputs include the shared `S1Interop.Runtime.dll`. Follow the [distribution guide](https://github.com/ifBars/S1Interop/blob/main/docs/docfx/articles/distributing-mods.md) for files and placement.
 
 ## Alpha.2 changes
 
@@ -22,6 +22,17 @@ The compiler starter does not depend on `S1Interop.Generators` or automatically 
 ### Retained legacy compatibility
 
 `new --legacy-generator`, `new --backend-neutral`, declarations and generator migration remain available. The separate `S1Interop.Generators` package supplies their Roslyn 4.8 generator and opt-in build integration. Its game-reference, deployment, runtime-import, typed-helper and injected-constructor features belong to that workflow; they are not requirements for the compiler starter. Alpha.2 also fixes UnityEvent listener removal and runtime detection in this legacy surface. Keep its package version aligned and validate it independently while it remains supported.
+
+## Runtime ABI version
+
+`S1InteropRuntimeAbi` in `src/S1Interop.Compiler` defines the `major.minor` ABI version of the generated `S1Interop.Runtime.dll`. Lowered mods require the major they were built with and at least their minor. Decide the bump from the runtime's public surface, which the `RuntimeAbiSurfaceMatchesBaseline` compiler contract compares with `tests/S1Interop.Compiler.Tests/RuntimeAbi/<major>.<minor>.txt`:
+
+- No public surface change, including private implementation fixes: keep the version.
+- Public types or members only added: bump the minor and record a new baseline for it. The new baseline must contain every line of the previous one.
+- Any public type or member removed or changed, including a signature, a parameter name, a default value or a base type: bump the major, reset the minor to 0, and record a new baseline. Every mod built for the previous major must be rebuilt.
+- A change to what an existing member does that older mods could not tolerate also needs a major bump. The surface test cannot detect this.
+
+Record a baseline with `dotnet run --project tests/S1Interop.Compiler.Tests -c Release -- --runtime-abi-surface`, redirected to the new file. Baselines are append-only: once a version has been released, never edit or delete its file. Until then, the current version's baseline may still grow. The test checks that minors within a major are consecutive supersets and that no baseline is ahead of `S1InteropRuntimeAbi`; review keeps released files unchanged. Mention every ABI bump in the release notes.
 
 ## Automated gate for every candidate
 

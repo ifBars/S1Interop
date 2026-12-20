@@ -26,6 +26,6 @@ You can use `analyze` or `lint` without adopting the compiler. The older generat
 
 ## Distribution
 
-Preserve the runtime dependencies required by your gameplay libraries. Compiler-built IL2CPP output additionally needs compatible `S1Interop.Runtime.dll` support; Mono output does not. Follow [Test and distribute a mod](distributing-mods.md).
+Preserve the runtime dependencies required by your gameplay libraries. Compiler-built IL2CPP output additionally needs an `S1Interop.Runtime.dll` that provides the runtime ABI version it was built for: the same major and an equal or higher minor. Mono output does not. Follow [Test and distribute a mod](distributing-mods.md).
 
 Keep local game references, generated IL2CPP proxies, decompiled code, and game assets out of public artifacts.

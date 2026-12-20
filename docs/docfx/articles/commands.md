@@ -50,7 +50,7 @@ The source checkout uses the same `s1interop` executable for automatic compiler 
 s1interop compiler --help
 ```
 
-MSBuild invokes `compiler prepare-references`, `compiler verify-installations`, and `compiler lower` using explicit file manifests and output paths. These are build operations, not migration previews: preparation and lowering write their designated generated outputs. See the [source compiler guide](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for compiler behavior and compatibility limits.
+MSBuild invokes `compiler prepare-references`, `compiler verify-installations`, and `compiler lower` using explicit file manifests and output paths. These are build operations, not migration previews: preparation and lowering write their designated generated outputs. `compiler build-runtime --target-references <list> --output <file>` builds only the shared `S1Interop.Runtime.dll` for a set of IL2CPP references and prints its runtime ABI version. See the [source compiler guide](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for compiler behavior and compatibility limits.
 
 ## Dry-run and apply
 

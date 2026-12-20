@@ -27,7 +27,7 @@ Use the same commands for an existing mod after adopting the compiler project.
 
 Keep the two files in separate archives, such as `MyMod-0.1.0-Mono.zip` and `MyMod-0.1.0-Il2Cpp.zip`. Both contain `Mods/MyMod.dll` and a short README; the IL2CPP archive additionally contains `UserLibs/S1Interop.Runtime.dll`. Players install one runtime variant. Each DLL declares its intended MelonLoader platform domain; verify loader behavior with the versions you support.
 
-Compiler builds do not deploy to your local game, in either Debug or Release. The IL2CPP archive must also include the matching `S1Interop.Runtime.dll` under `UserLibs`. Include other mod-library dependencies according to their distribution requirements.
+Compiler builds do not deploy to your local game, in either Debug or Release. The IL2CPP archive must also include `S1Interop.Runtime.dll` under `UserLibs`, unless a library your mod depends on already ships it to players. Include other mod-library dependencies according to their distribution requirements.
 
 ## Validate each archive
 
@@ -42,7 +42,7 @@ A synthetic fixture, sandbox build, or Mono-only playtest cannot establish IL2CP
 
 Your release description should name supported branches, tested game/loader versions, required mod libraries, installation steps, removal steps, and known limitations. Keep S1API and other runtime dependencies in the installation instructions appropriate to those libraries.
 
-Compiler-built IL2CPP mods require compatible generations of `S1Interop.Runtime.dll`; the Mono output does not need it. Do not ship the `S1Interop` command or `S1Interop.Generators.dll` to players. Do not include game assemblies, MelonLoader DLLs, generated IL2CPP wrappers, `local.build.props`, or the entire `bin` folder.
+Compiler-built IL2CPP mods require an `S1Interop.Runtime.dll` with a compatible runtime ABI version; the Mono output does not need it. A mod built for ABI 1.0 loads with any 1.x runtime, but not with a 2.x runtime or with an older minor than it was built for. Players can have only one copy in `UserLibs`, so when two mods ship different runtimes, the one with the higher minor of the shared major must win. Mods built with S1Interop 0.1.0-alpha.2 or earlier do not load with versioned runtimes; rebuild them with a current S1Interop. Do not ship the `S1Interop` command or `S1Interop.Generators.dll` to players. Do not include game assemblies, MelonLoader DLLs, generated IL2CPP wrappers, `local.build.props`, or the entire `bin` folder.
 
 If distributing a compiler-built library to other developers, preserve its `.s1interop/authoring` directory alongside the IL2CPP DLL. The compiler verifies those metadata companions against the library hash. Players do not need the authoring directory.
 
