@@ -10,4 +10,7 @@
     <ProjectReference Include="../../src/S1Interop.Compiler/S1Interop.Compiler.csproj" />
     <ProjectReference Include="../../src/S1Interop.Cli/S1Interop.Cli.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="RuntimeAbi/*.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

@@ -17,10 +17,13 @@ internal static class InjectionSupportSource
 {
     public const string Helper = "global::S1Interop.Compiler.Generated.S1InteropInjection";
 
-    public static SyntaxTree CreateTree(CSharpParseOptions options, MetadataSymbolMap map, CancellationToken token)
+    public const string NativeClassAccessorType = "Il2CppInterop.Runtime.Runtime.UnityVersionHandler";
+
+    // native is whether the target exposes NativeClassAccessorType. The fake runtime used by portable contract tests
+    // has no native class accessor; every native branch is omitted there. handleType comes from
+    // NativeDelegateCacheSource.ResolveHandleType.
+    public static SyntaxTree CreateTree(CSharpParseOptions options, bool native, string handleType, CancellationToken token)
     {
-        // The fake runtime used by portable contract tests has no native class accessor; every native branch is omitted there.
-        bool native = map.FindTargetType("Il2CppInterop.Runtime.Runtime.UnityVersionHandler") is not null;
         string flags = !native ? "" : """
             var pointer = global::Il2CppInterop.Runtime.Il2CppClassPointerStore<T>.NativeClassPtr;
             if (pointer == global::System.IntPtr.Zero) throw new global::System.InvalidOperationException("Abstract component registration produced no native class.");
@@ -108,7 +111,7 @@ internal static class InjectionSupportSource
                         private static global::System.Reflection.FieldInfo Resolve() {
                             var field = typeof(global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase).GetField(
                                 "myGcHandle", global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.NonPublic);
-                            if (field == null || field.FieldType != typeof({{NativeDelegateCacheSource.ResolveHandleType(map)}}))
+                            if (field == null || field.FieldType != typeof({{handleType}}))
                                 throw new global::System.NotSupportedException("The installed Il2CppInterop GC handle layout cannot support weak adapter ownership.");
                             return field;
                         }
@@ -140,9 +143,9 @@ internal static class InjectionSupportSource
                         if (global::System.Object.ReferenceEquals(adapter, strongOwner) || adapter.Pointer != strongOwner.Pointer)
                             throw new global::System.ArgumentException("A separate strong wrapper must retain the same native object.", nameof(strongOwner));
                         var field = WeakOwnership.Handle;
-                        var previous = ({{NativeDelegateCacheSource.ResolveHandleType(map)}})field.GetValue(adapter);
+                        var previous = ({{handleType}})field.GetValue(adapter);
                         var weak = global::Il2CppInterop.Runtime.IL2CPP.il2cpp_gchandle_new_weakref(adapter.Pointer, false);
-                        if (weak == default({{NativeDelegateCacheSource.ResolveHandleType(map)}}))
+                        if (weak == default({{handleType}}))
                             throw new global::System.InvalidOperationException("Native weak ownership handle allocation failed.");
                         try { field.SetValue(adapter, weak); }
                         catch { global::Il2CppInterop.Runtime.IL2CPP.il2cpp_gchandle_free(weak); throw; }

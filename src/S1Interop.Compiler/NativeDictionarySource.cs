@@ -347,9 +347,12 @@ internal static class NativeDictionarySource
         }
         """;
 
-    public static SyntaxTree CreateTree(CSharpParseOptions options, MetadataSymbolMap map, CancellationToken token)
+    public const string NativeStringComparerType = "Il2CppSystem.StringComparer";
+
+    // nativeStringComparers is whether the target exposes NativeStringComparerType.
+    public static SyntaxTree CreateTree(CSharpParseOptions options, bool nativeStringComparers, CancellationToken token)
     {
-        string stringComparers = map.FindTargetType("Il2CppSystem.StringComparer") is null ? "" : """
+        string stringComparers = !nativeStringComparers ? "" : """
             if (typeof(T) == typeof(string))
             {
                 if (global::System.Object.ReferenceEquals(comparer, global::System.StringComparer.Ordinal))

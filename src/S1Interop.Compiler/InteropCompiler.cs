@@ -67,25 +67,12 @@ public sealed class InteropCompiler
             }
         }
         ImmutableArray<byte> runtimeAssembly = [];
-        string runtimeSignature = string.Empty;
         if (map.NativeObjectBase is not null)
         {
-            try
-            {
-                var support = RuntimeSupportBuilder.Build(target, map, cancellationToken);
-                diagnostics.AddRange(support.Diagnostics.Where(diagnostic => diagnostic.Severity >= DiagnosticSeverity.Warning));
-                if (support.Image.IsEmpty) return new LoweringResult(target, diagnostics.ToImmutable(), 0);
-                runtimeAssembly = support.Image;
-                runtimeSignature = support.Signature;
-                target = target.AddReferences(MetadataReference.CreateFromImage(runtimeAssembly, filePath: RuntimeSupportBuilder.FileName));
-                map = new MetadataSymbolMap(authorCompilation, target);
-            }
-            catch (InvalidOperationException exception)
-            {
-                diagnostics.Add(Diagnostic.Create(new DiagnosticDescriptor("S1IC031", "Native support runtime unavailable",
-                    "{0}", "S1Interop.Compiler", DiagnosticSeverity.Error, true), Location.None, exception.Message));
+            if (!TryBuildRuntime(target, map, diagnostics, cancellationToken, out runtimeAssembly, out _))
                 return new LoweringResult(target, diagnostics.ToImmutable(), 0);
-            }
+            target = target.AddReferences(MetadataReference.CreateFromImage(runtimeAssembly, filePath: RuntimeSupportBuilder.FileName));
+            map = new MetadataSymbolMap(authorCompilation, target);
         }
         var enumerationAdapters = new EnumerationAdapters(map);
         var collectionStorage = new CollectionStorageAnalysis(authorCompilation, map, cancellationToken);
@@ -125,9 +112,9 @@ public sealed class InteropCompiler
                 ? parseOptions.WithLanguageVersion(LanguageVersion.CSharp9) : parseOptions;
             trees = trees.Select(tree => tree.WithRootAndOptions(tree.GetRoot(cancellationToken), targetOptions)).ToList();
             if (ComparerAdapterGeneration.CreateTree(authorCompilation, map, collectionStorage, targetOptions,
-                    runtimeSignature, cancellationToken) is { } comparers)
+                    cancellationToken) is { } comparers)
                 trees.Add(comparers);
-            trees.Add(RuntimeSupportBuilder.CreateModGuard(runtimeSignature, authorCompilation.AssemblyName!, targetOptions, target));
+            trees.Add(RuntimeSupportBuilder.CreateModGuard(authorCompilation.AssemblyName!, targetOptions, target));
         }
 
         target = target.AddSyntaxTrees(trees);
@@ -138,6 +125,75 @@ public sealed class InteropCompiler
 
         return new LoweringResult(target, diagnostics.ToImmutable(), rewrittenNodes, runtimeAssembly);
     }
+
+    /// <summary>
+    /// Builds the shared <c>S1Interop.Runtime.dll</c> that <see cref="Lower"/> would emit for the same target
+    /// references, without lowering a mod. An existing runtime in <paramref name="targetReferences"/> is ignored.
+    /// </summary>
+    /// <param name="targetReferences">The complete reference set of an IL2CPP target.</param>
+    /// <param name="cancellationToken">Cancels the build.</param>
+    /// <returns>
+    /// The runtime image and diagnostics. The image is empty when the references are not an IL2CPP surface or the
+    /// build failed; failures carry error diagnostics.
+    /// </returns>
+    public RuntimeBuildResult BuildRuntime(IEnumerable<MetadataReference> targetReferences,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(targetReferences);
+        CSharpCompilation target = CSharpCompilation.Create(RuntimeSupportBuilder.AssemblyName + ".Build", syntaxTrees: null,
+            targetReferences, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        // Same removal as Lower, so both paths compile the runtime against an identical reference list.
+        target = target.RemoveReferences(target.References.Where(reference =>
+            target.GetAssemblyOrModuleSymbol(reference) is IAssemblySymbol { Name: RuntimeSupportBuilder.AssemblyName }).ToArray());
+        // Runtime support only probes target metadata; an empty author compilation stands in for the mod.
+        var map = new MetadataSymbolMap(CSharpCompilation.Create(null), target);
+        ImmutableArray<Diagnostic>.Builder diagnostics = ImmutableArray.CreateBuilder<Diagnostic>();
+        if (map.NativeObjectBase is null)
+            return new RuntimeBuildResult([], diagnostics.ToImmutable(), string.Empty);
+        TryBuildRuntime(target, map, diagnostics, cancellationToken, out var image, out string signature);
+        return new RuntimeBuildResult(image, diagnostics.ToImmutable(), signature);
+    }
+
+    private static bool TryBuildRuntime(CSharpCompilation target, MetadataSymbolMap map,
+        ImmutableArray<Diagnostic>.Builder diagnostics, CancellationToken cancellationToken,
+        out ImmutableArray<byte> image, out string signature)
+    {
+        image = [];
+        signature = string.Empty;
+        try
+        {
+            var support = RuntimeSupportBuilder.Build(target, map, cancellationToken);
+            diagnostics.AddRange(support.Diagnostics.Where(diagnostic => diagnostic.Severity >= DiagnosticSeverity.Warning));
+            if (support.Image.IsEmpty) return false;
+            (image, signature) = (support.Image, support.Signature);
+            return true;
+        }
+        catch (InvalidOperationException exception)
+        {
+            diagnostics.Add(Diagnostic.Create(new DiagnosticDescriptor("S1IC031", "Native support runtime unavailable",
+                "{0}", "S1Interop.Compiler", DiagnosticSeverity.Error, true), Location.None, exception.Message));
+            return false;
+        }
+    }
+}
+
+/// <summary>
+/// The outcome of <see cref="InteropCompiler.BuildRuntime"/>.
+/// </summary>
+/// <param name="Image">The S1Interop.Runtime.dll image, or an empty array.</param>
+/// <param name="Diagnostics">Runtime compilation warnings and errors.</param>
+/// <param name="BuildSignature">
+/// A hash of the runtime support source and the loader assemblies it was compiled against. It identifies one build
+/// for diagnostics; compatibility is decided by <see cref="S1InteropRuntimeAbi"/>.
+/// </param>
+public sealed record RuntimeBuildResult(ImmutableArray<byte> Image, ImmutableArray<Diagnostic> Diagnostics, string BuildSignature)
+{
+    /// <summary>Gets the runtime ABI version the image provides.</summary>
+    public string AbiVersion => S1InteropRuntimeAbi.Version;
+
+    /// <summary>Gets whether an image was produced without error diagnostics.</summary>
+    public bool Success => !Image.IsDefaultOrEmpty &&
+        !Diagnostics.Any(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error);
 }
 
 /// <summary>

@@ -116,7 +116,7 @@ internal static class ComparerAdapterGeneration
                 [global::System.Runtime.CompilerServices.ModuleInitializer]
                 internal static void Initialize()
                 {
-                    global::S1Interop.Compiler.Generated.S1InteropRuntimeContract.Validate(__SIGNATURE__, __MOD__);
+                    __VALIDATE__
                     __REGISTRATIONS__
                 }
             }
@@ -128,9 +128,9 @@ internal static class ComparerAdapterGeneration
     /// target references lack the injection surface the adapters need.
     /// </summary>
     public static SyntaxTree? CreateTree(Compilation author, MetadataSymbolMap map, CollectionStorageAnalysis storage,
-        CSharpParseOptions options, string runtimeSignature, CancellationToken token)
+        CSharpParseOptions options, CancellationToken token)
     {
-        if (string.IsNullOrEmpty(runtimeSignature) || !TryResolveSurface(map, out bool logSuccess)) return null;
+        if (!TryResolveSurface(map, out bool logSuccess)) return null;
 
         SortedDictionary<string, ITypeSymbol> keys = CollectKeys(author, map, storage, token);
         if (keys.Count == 0) return null;
@@ -154,8 +154,7 @@ internal static class ComparerAdapterGeneration
 
         text.Append(RegistrationTemplate
             .Replace("__NAMESPACE__", ns)
-            .Replace("__SIGNATURE__", SyntaxFactory.Literal(runtimeSignature).ToString())
-            .Replace("__MOD__", SyntaxFactory.Literal(assemblyName).ToString())
+            .Replace("__VALIDATE__", RuntimeSupportBuilder.CreateValidateStatement(assemblyName))
             .Replace("__REGISTRATIONS__", registrations.ToString().TrimEnd()));
 
         // Module initializers need C# 9; a tree may carry its own language version, so raise only this one.

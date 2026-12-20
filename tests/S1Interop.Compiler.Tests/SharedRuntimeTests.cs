@@ -7,8 +7,10 @@ namespace S1Interop.Compiler.Tests;
 
 internal static class SharedRuntimeTests
 {
-    public static void RejectMismatchedRuntime()
+    public static void AcceptOtherLoaderBuild()
     {
+        // Loader identities are informational: a runtime with the same ABI built against a different loader
+        // layout still serves the mod; the runtime itself validates the layouts it relies on.
         var author = CompilationSupport.Create("Probe", "public static class Probe { public static int Run() => 1; }",
             CompilationSupport.PlatformReferences.Add(Contracts.MonoReference));
         var compiler = new InteropCompiler();
@@ -18,10 +20,57 @@ internal static class SharedRuntimeTests
         RequireSuccess(original);
         RequireSuccess(other);
         Require(!original.RuntimeAssembly.SequenceEqual(other.RuntimeAssembly), "Changed handle ABI did not change support output.");
-        try { Execute(Emit(original.Compilation), otherContract, [], other.RuntimeAssembly); }
+        Require(Execute(Emit(original.Compilation), otherContract, [], other.RuntimeAssembly) == 1,
+            "A same-ABI runtime built against another loader layout rejected the mod.");
+    }
+
+    public static void AcceptNewerMinorRuntime()
+    {
+        var author = CompilationSupport.Create("Probe", "public static class Probe { public static int Run() => 1; }",
+            CompilationSupport.PlatformReferences.Add(Contracts.MonoReference));
+        var lowered = new InteropCompiler().Lower(author, CompilationSupport.PlatformReferences.Add(Contracts.NativeReference));
+        RequireSuccess(lowered);
+        var newer = RuntimeAbiTests.BuildRuntime(CompilationSupport.PlatformReferences.Add(Contracts.NativeReference),
+            (S1InteropRuntimeAbi.Major, S1InteropRuntimeAbi.Minor + 1));
+        Require(Execute(Emit(lowered.Compilation), Contracts.NativeBytes, [], newer) == 1,
+            "A runtime with a newer minor ABI rejected a mod built for an older minor.");
+    }
+
+    public static void RejectMismatchedRuntime()
+    {
+        var author = CompilationSupport.Create("Probe", "public static class Probe { public static int Run() => 1; }",
+            CompilationSupport.PlatformReferences.Add(Contracts.MonoReference));
+        var lowered = new InteropCompiler().Lower(author, CompilationSupport.PlatformReferences.Add(Contracts.NativeReference));
+        RequireSuccess(lowered);
+        var nextMajor = RuntimeAbiTests.BuildRuntime(CompilationSupport.PlatformReferences.Add(Contracts.NativeReference),
+            (S1InteropRuntimeAbi.Major + 1, 0));
+        try { Execute(Emit(lowered.Compilation), Contracts.NativeBytes, [], nextMajor); }
         catch (Exception exception) when (exception.GetBaseException() is InvalidOperationException failure &&
-            failure.Message.StartsWith("S1Interop runtime mismatch for Probe.", StringComparison.Ordinal)) { return; }
-        throw new InvalidOperationException("A mismatched shared runtime was accepted.");
+            failure.Message.StartsWith("S1Interop runtime ABI mismatch for Probe:", StringComparison.Ordinal) &&
+            failure.Message.Contains("Rebuild Probe", StringComparison.Ordinal)) { return; }
+        throw new InvalidOperationException("A runtime with a different major ABI was accepted.");
+    }
+
+    public static void RejectPreVersioningMod()
+    {
+        // Mods from compilers before ABI versioning call Validate(string, string) and reference an older runtime
+        // assembly version. The versioned runtime must bind and answer with a rebuild message.
+        var references = CompilationSupport.PlatformReferences.Add(Contracts.NativeReference);
+        var olderRuntime = RuntimeAbiTests.BuildRuntime(references, (0, 1));
+        var legacy = CompilationSupport.Create("Probe", """
+            internal static class LegacyCheck {
+                [System.Runtime.CompilerServices.ModuleInitializer]
+                internal static void Initialize() => S1Interop.Compiler.Generated.S1InteropRuntimeContract.Validate("0123ABCD", "Probe");
+            }
+            public static class Probe { public static int Run() => 1; }
+            """, references.Add(MetadataReference.CreateFromImage(olderRuntime)));
+        var current = new InteropCompiler().BuildRuntime(references);
+        Require(current.Success, string.Join(Environment.NewLine, current.Diagnostics));
+        try { Execute(Emit(legacy), Contracts.NativeBytes, [], current.Image); }
+        catch (Exception exception) when (exception.GetBaseException() is InvalidOperationException failure &&
+            failure.Message.StartsWith("S1Interop runtime ABI mismatch for Probe: the mod was built by an S1Interop compiler that predates", StringComparison.Ordinal) &&
+            failure.Message.Contains("Rebuild Probe with a current S1Interop compiler.", StringComparison.Ordinal)) { return; }
+        throw new InvalidOperationException("A pre-versioning mod was accepted or failed without the rebuild message.");
     }
 
     public static void OlderAuthorLanguage()

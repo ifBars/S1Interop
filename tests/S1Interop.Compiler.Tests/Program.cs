@@ -2572,6 +2572,14 @@ var tests = new (string Name, Action Test)[]
     ("PublicizerReferenceShapeIsDeterministicAndNotExecutable", PublicizerTests.ReferenceShape),
     ("SharedRuntimeAcrossMods", SharedRuntimeTests.Run),
     ("SharedRuntimeMismatchRejectedBeforeModCode", SharedRuntimeTests.RejectMismatchedRuntime),
+    ("SharedRuntimeAcceptsOtherLoaderBuildWithSameAbi", SharedRuntimeTests.AcceptOtherLoaderBuild),
+    ("SharedRuntimeAcceptsNewerMinorAbi", SharedRuntimeTests.AcceptNewerMinorRuntime),
+    ("SharedRuntimeRejectsPreVersioningModWithRebuildMessage", SharedRuntimeTests.RejectPreVersioningMod),
+    ("RuntimeAbiSurfaceMatchesBaseline", RuntimeAbiTests.SurfaceMatchesBaseline),
+    ("RuntimeAbiSurfaceCoversCompiledRuntime", RuntimeAbiTests.SurfaceCoversCompiledRuntime),
+    ("RuntimeAbiMetadataAndStandaloneBuild", RuntimeAbiTests.RuntimeMetadata),
+    ("RuntimeAbiGuardSemantics", RuntimeAbiTests.GuardSemantics),
+    ("RuntimeAbiModGuardEmitsCurrentVersion", RuntimeAbiTests.ModGuardEmitsCurrentAbi),
     ("SharedRuntimeSupportsOlderAuthorLanguage", SharedRuntimeTests.OlderAuthorLanguage),
     ("AuthoringReferencePairMatches", () => AuthoringReferenceTests.Run("match")),
     ("AuthoringReferenceMissingRejected", () => AuthoringReferenceTests.Run("missing")),
@@ -3209,6 +3217,13 @@ var tests = new (string Name, Action Test)[]
 if (args is ["--list"])
 {
     foreach (var test in tests) Console.WriteLine(test.Name);
+    return 0;
+}
+if (args is ["--runtime-abi-surface"])
+{
+    // Prints the current runtime public surface in baseline form, for recording RuntimeAbi/<major>.<minor>.txt.
+    Console.Out.Write($"# S1Interop.Runtime public surface for ABI {S1InteropRuntimeAbi.Version}. Append-only once released; see docs/RELEASING.md.\n");
+    foreach (string line in RuntimeAbiTests.CurrentSurface()) Console.Out.Write(line + "\n");
     return 0;
 }
 if (args is ["--real", var monoPath, var nativePath])

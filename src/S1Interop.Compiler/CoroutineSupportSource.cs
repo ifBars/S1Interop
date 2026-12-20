@@ -10,7 +10,12 @@ internal static class CoroutineSupportSource
     public const string NativeEnumerator = "Il2CppSystem.Collections.IEnumerator";
     public const string HelperType = "global::S1Interop.Compiler.Generated.S1InteropCoroutine";
 
-    public static SyntaxTree CreateTree(CSharpParseOptions options, MetadataSymbolMap map, CancellationToken token) =>
+    public const string NativeDisposableType = "Il2CppSystem.IDisposable";
+
+    // handleType comes from NativeDelegateCacheSource.ResolveHandleType; disposableViews is whether the target
+    // exposes NativeDisposableType.
+    public static SyntaxTree CreateTree(CSharpParseOptions options, string handleType, bool disposableViews,
+        CancellationToken token) =>
         CSharpSyntaxTree.ParseText("""
             namespace S1Interop.Compiler.Generated {
                 public static class S1InteropCoroutine {
@@ -118,8 +123,8 @@ internal static class CoroutineSupportSource
                     }
                 }
             }
-            """.Replace("__HANDLE__", NativeDelegateCacheSource.ResolveHandleType(map))
-            .Replace("__DISPOSABLE_VIEW__", map.FindTargetType("Il2CppSystem.IDisposable") is null ? "" : """
+            """.Replace("__HANDLE__", handleType)
+            .Replace("__DISPOSABLE_VIEW__", !disposableViews ? "" : """
                 private sealed class DisposableNativeView : NativeView, global::System.IDisposable {
                     private readonly global::Il2CppSystem.IDisposable disposable;
                     internal DisposableNativeView(global::Il2CppSystem.Collections.IEnumerator native,
@@ -127,7 +132,7 @@ internal static class CoroutineSupportSource
                     public void Dispose() => disposable.Dispose();
                 }
                 """)
-            .Replace("__CREATE_VIEW__", map.FindTargetType("Il2CppSystem.IDisposable") is null
+            .Replace("__CREATE_VIEW__", !disposableViews
                 ? "var view = new NativeView(routine);" : """
                 var disposable = routine.TryCast<global::Il2CppSystem.IDisposable>();
                 NativeView view = disposable is null ? new NativeView(routine) : new DisposableNativeView(routine, disposable);

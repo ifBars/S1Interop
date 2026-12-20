@@ -15,4 +15,9 @@
     <PackageReference Include="Mono.Cecil" Version="0.11.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Runtime ABI tests describe the full-feature support surface without a real loader install. -->
+    <InternalsVisibleTo Include="S1Interop.Compiler.Tests" />
+  </ItemGroup>
+
 </Project>

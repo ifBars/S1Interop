@@ -1,0 +1,285 @@
+# S1Interop.Runtime public surface for ABI 1.0. Append-only once released; see docs/RELEASING.md.
+member S1Interop.Compiler.Generated.IS1InteropNativeView: global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase NativeObject { get }
+member S1Interop.Compiler.Generated.S1InteropArray: public static NA.Il2CppStructArray<T> Create<T>(int length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static NA.Il2CppStructArray<T> Create<T>(long length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static NA.Il2CppStructArray<T> Create<T>(uint length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static NA.Il2CppStructArray<T> Create<T>(ulong length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static NA.Il2CppStructArray<T> Of<T>(params T[] values) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static bool InstanceEquals(object left, object right)
+member S1Interop.Compiler.Generated.S1InteropArray: public static bool ObjectEquals(object left, object right)
+member S1Interop.Compiler.Generated.S1InteropArray: public static bool ToBoolean(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static char ToChar(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static double ToDouble(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static float ToSingle(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static int GetLength<T>(NA.Il2CppStructArray<T> array, int dimension) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static int GetLowerBound<T>(NA.Il2CppStructArray<T> array, int dimension) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static int GetUpperBound<T>(NA.Il2CppStructArray<T> array, int dimension) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static int IdentityHash(object value)
+member S1Interop.Compiler.Generated.S1InteropArray: public static int Index(long index)
+member S1Interop.Compiler.Generated.S1InteropArray: public static int Index(uint index)
+member S1Interop.Compiler.Generated.S1InteropArray: public static int Index(ulong index)
+member S1Interop.Compiler.Generated.S1InteropArray: public static int Rank<T>(NA.Il2CppStructArray<T> array) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static int ToInt32(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static long LongLength<T>(NA.Il2CppStructArray<T> array) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static long ToInt64(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static object Clone<T>(NA.Il2CppStructArray<T> array) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static short ToInt16(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static string ToBase64String(NA.Il2CppStructArray<byte> inArray)
+member S1Interop.Compiler.Generated.S1InteropArray: public static string ToBase64String(NA.Il2CppStructArray<byte> inArray, global::System.Base64FormattingOptions options)
+member S1Interop.Compiler.Generated.S1InteropArray: public static string ToBase64String(NA.Il2CppStructArray<byte> inArray, int offset, int length)
+member S1Interop.Compiler.Generated.S1InteropArray: public static string ToBase64String(NA.Il2CppStructArray<byte> inArray, int offset, int length, global::System.Base64FormattingOptions options)
+member S1Interop.Compiler.Generated.S1InteropArray: public static string Utf8String(global::System.Text.Encoding encoding, NA.Il2CppStructArray<byte> bytes)
+member S1Interop.Compiler.Generated.S1InteropArray: public static string Utf8String(global::System.Text.Encoding encoding, NA.Il2CppStructArray<byte> bytes, int index, int count)
+member S1Interop.Compiler.Generated.S1InteropArray: public static uint ToUInt32(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static ulong ToUInt64(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static ushort ToUInt16(global::Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<byte> value, int startIndex)
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Clear<T>(NA.Il2CppStructArray<T> array) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Clear<T>(NA.Il2CppStructArray<T> array, int index, int length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Copy<T>(S1InteropArrayRef<T> sourceArray, S1InteropArrayRef<T> destinationArray, int length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Copy<T>(S1InteropArrayRef<T> sourceArray, S1InteropArrayRef<T> destinationArray, long length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Copy<T>(S1InteropArrayRef<T> sourceArray, int sourceIndex, S1InteropArrayRef<T> destinationArray, int destinationIndex, int length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Copy<T>(S1InteropArrayRef<T> sourceArray, long sourceIndex, S1InteropArrayRef<T> destinationArray, long destinationIndex, long length) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void CopyTo<T>(NA.Il2CppStructArray<T> source, S1InteropArrayRef<T> array, int index) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void CopyTo<T>(NA.Il2CppStructArray<T> source, S1InteropArrayRef<T> array, long index) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArray: public static void Resize<T>(ref NA.Il2CppStructArray<T> array, int newSize) where T : unmanaged
+member S1Interop.Compiler.Generated.S1InteropArrayRef`1: public bool IsNull { get }
+member S1Interop.Compiler.Generated.S1InteropArrayRef`1: public global::System.Span<T> Span { get }
+member S1Interop.Compiler.Generated.S1InteropArrayRef`1: public int Length { get }
+member S1Interop.Compiler.Generated.S1InteropArrayRef`1: public static implicit operator S1InteropArrayRef<T>(NA.Il2CppStructArray<T> array)
+member S1Interop.Compiler.Generated.S1InteropArrayRef`1: public static implicit operator S1InteropArrayRef<T>(T[] array)
+member S1Interop.Compiler.Generated.S1InteropCoroutine: public static global::Il2CppSystem.Collections.IEnumerator Wrap(global::System.Collections.IEnumerator routine)
+member S1Interop.Compiler.Generated.S1InteropCoroutine: public static global::System.Collections.IEnumerator FromNative(global::Il2CppSystem.Collections.IEnumerator routine)
+member S1Interop.Compiler.Generated.S1InteropDictionaryComparer`1: public bool Equals(T left, T right)
+member S1Interop.Compiler.Generated.S1InteropDictionaryComparer`1: public int GetHashCode(T value)
+member S1Interop.Compiler.Generated.S1InteropDictionaryComparer`1: public static void RegisterFactory(global::System.Func<SCG.IEqualityComparer<T>, NC.IEqualityComparer<T>> create, global::System.Func<NC.IEqualityComparer<T>, SCG.IEqualityComparer<T>> recover)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public SC.DictionaryEntry Entry { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public SCG.KeyValuePair<TKey, TValue> Current { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public bool MoveNext()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public object Key { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public object Value { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public void Dispose()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public void Reset()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection.Enumerator: public TKey Current { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection.Enumerator: public bool MoveNext()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection.Enumerator: public void Dispose()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection.Enumerator: public void Reset()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection: public Enumerator GetEnumerator()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection: public KeyCollection(S1InteropDictionary<TKey, TValue> dictionary)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection: public bool Contains(TKey key)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection: public int Count { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection: public void CopyTo(TKey[] array, int index)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection.Enumerator: public TValue Current { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection.Enumerator: public bool MoveNext()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection.Enumerator: public void Dispose()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection.Enumerator: public void Reset()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection: public Enumerator GetEnumerator()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection: public ValueCollection(S1InteropDictionary<TKey, TValue> dictionary)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection: public bool Contains(TValue value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection: public int Count { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection: public void CopyTo(TValue[] array, int index)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public Enumerator GetEnumerator()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public KeyCollection Keys { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary()
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(SCG.IDictionary<TKey, TValue> dictionary)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(SCG.IDictionary<TKey, TValue> dictionary, SCG.IEqualityComparer<TKey> comparer)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(SCG.IEnumerable<SCG.KeyValuePair<TKey, TValue>> collection)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(SCG.IEnumerable<SCG.KeyValuePair<TKey, TValue>> collection, SCG.IEqualityComparer<TKey> comparer)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(SCG.IEqualityComparer<TKey> comparer)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(int capacity)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public S1InteropDictionary(int capacity, SCG.IEqualityComparer<TKey> comparer)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public SCG.IEqualityComparer<TKey> Comparer { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public TValue this[TKey key] { get set }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public ValueCollection Values { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public bool ContainsKey(TKey key)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public bool ContainsValue(TValue value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public bool Remove(TKey key)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public bool Remove(TKey key, out TValue value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public bool TryAdd(TKey key, TValue value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public bool TryGetValue(TKey key, out TValue value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public int Count { get }
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static NC.Dictionary<TKey, TValue> ToNative(S1InteropDictionary<TKey, TValue> value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static S1InteropDictionary<TKey, TValue> Cast(object value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static S1InteropDictionary<TKey, TValue> CopyManaged(SCG.Dictionary<TKey, TValue> dictionary)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static S1InteropDictionary<TKey, TValue> FromNative(NC.Dictionary<TKey, TValue> native)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static S1InteropDictionary<TKey, TValue> TryCast(object value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static bool Is(object value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static implicit operator NC.Dictionary<TKey, TValue>(S1InteropDictionary<TKey, TValue> value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public static implicit operator S1InteropDictionary<TKey, TValue>(NC.Dictionary<TKey, TValue> value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public void Add(TKey key, TValue value)
+member S1Interop.Compiler.Generated.S1InteropDictionary`2: public void Clear()
+member S1Interop.Compiler.Generated.S1InteropEqualityComparer`1: override public bool Equals(T left, T right)
+member S1Interop.Compiler.Generated.S1InteropEqualityComparer`1: override public int GetHashCode(T value)
+member S1Interop.Compiler.Generated.S1InteropEqualityComparer`1: public readonly static S1InteropEqualityComparer<T> Instance
+member S1Interop.Compiler.Generated.S1InteropEventAccessorAttribute: public S1InteropEventAccessorAttribute(string eventName, bool add)
+member S1Interop.Compiler.Generated.S1InteropEventRepair: public static void Install(string assemblyName, string sha256, string mvid, int token, string declaringType, string fieldName, string callbackType, bool add, bool isStatic = false)
+member S1Interop.Compiler.Generated.S1InteropFieldAccessorAttribute: public S1InteropFieldAccessorAttribute(string fieldName)
+member S1Interop.Compiler.Generated.S1InteropFieldAccessorAttribute: public string FieldName { get }
+member S1Interop.Compiler.Generated.S1InteropInjection: public static TField EnsureField<TField, TValue>(global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase owner, ref TField wrapper, ref bool ready, ref TValue staged, string name) where TField : class
+member S1Interop.Compiler.Generated.S1InteropInjection: public static void RegisterAbstract<T>() where T : class
+member S1Interop.Compiler.Generated.S1InteropInjection: public static void RegisterComponent<T>() where T : class
+member S1Interop.Compiler.Generated.S1InteropInjection: public static void SetField<TField, TValue>(global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase owner, TField wrapper, string name, TValue value) where TField : class
+member S1Interop.Compiler.Generated.S1InteropInjection: public static void ValidateWeakOwnership()
+member S1Interop.Compiler.Generated.S1InteropInjection: public static void WeakenNativeReference(global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase adapter, global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase strongOwner)
+member S1Interop.Compiler.Generated.S1InteropList`1.Enumerator: public T Current { get }
+member S1Interop.Compiler.Generated.S1InteropList`1.Enumerator: public bool MoveNext()
+member S1Interop.Compiler.Generated.S1InteropList`1.Enumerator: public void Dispose()
+member S1Interop.Compiler.Generated.S1InteropList`1.Enumerator: public void Reset()
+member S1Interop.Compiler.Generated.S1InteropList`1: public Enumerator GetEnumerator()
+member S1Interop.Compiler.Generated.S1InteropList`1: public S1InteropList()
+member S1Interop.Compiler.Generated.S1InteropList`1: public S1InteropList(SCG.IEnumerable<T> collection)
+member S1Interop.Compiler.Generated.S1InteropList`1: public S1InteropList(int capacity)
+member S1Interop.Compiler.Generated.S1InteropList`1: public S1InteropList<T> FindAll(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public S1InteropList<T> GetRange(int index, int count)
+member S1Interop.Compiler.Generated.S1InteropList`1: public SCG.List<TOutput> ConvertAll<TOutput>(global::System.Converter<T, TOutput> converter)
+member S1Interop.Compiler.Generated.S1InteropList`1: public T Find(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public T FindLast(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public T this[int index] { get set }
+member S1Interop.Compiler.Generated.S1InteropList`1: public T[] ToArray()
+member S1Interop.Compiler.Generated.S1InteropList`1: public bool Contains(T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public bool Exists(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public bool Remove(T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public bool TrueForAll(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public global::System.Collections.ObjectModel.ReadOnlyCollection<T> AsReadOnly()
+member S1Interop.Compiler.Generated.S1InteropList`1: public int BinarySearch(T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int BinarySearch(T item, SCG.IComparer<T> comparer)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int BinarySearch(int index, int count, T item, SCG.IComparer<T> comparer)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int Capacity { get set }
+member S1Interop.Compiler.Generated.S1InteropList`1: public int Count { get }
+member S1Interop.Compiler.Generated.S1InteropList`1: public int FindIndex(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int FindIndex(int startIndex, global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int FindIndex(int startIndex, int count, global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int FindLastIndex(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int FindLastIndex(int startIndex, global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int FindLastIndex(int startIndex, int count, global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int IndexOf(T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int IndexOf(T item, int index)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int IndexOf(T item, int index, int count)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int LastIndexOf(T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int LastIndexOf(T item, int index)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int LastIndexOf(T item, int index, int count)
+member S1Interop.Compiler.Generated.S1InteropList`1: public int RemoveAll(global::System.Predicate<T> match)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static NL.List<T> ToNative(S1InteropList<T> list)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static S1InteropList<T> Cast(object value)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static S1InteropList<T> FromNative(NL.List<T> native)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static S1InteropList<T> TryCast(object value)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static bool Is(object value)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static implicit operator NL.List<T>(S1InteropList<T> list)
+member S1Interop.Compiler.Generated.S1InteropList`1: public static implicit operator S1InteropList<T>(NL.List<T> native)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Add(T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void AddRange(SCG.IEnumerable<T> collection)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Clear()
+member S1Interop.Compiler.Generated.S1InteropList`1: public void CopyTo(T[] array)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void CopyTo(T[] array, int arrayIndex)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void CopyTo(int index, T[] array, int arrayIndex, int count)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void ForEach(global::System.Action<T> action)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Insert(int index, T item)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void InsertRange(int index, SCG.IEnumerable<T> collection)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void RemoveAt(int index)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void RemoveRange(int index, int count)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Reverse()
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Reverse(int index, int count)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Sort()
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Sort(SCG.IComparer<T> comparer)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Sort(global::System.Comparison<T> comparison)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void Sort(int index, int count, SCG.IComparer<T> comparer)
+member S1Interop.Compiler.Generated.S1InteropList`1: public void TrimExcess()
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static T Cast<T>(object value) where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static T TryCast<T>(object value) where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static bool Is<T>(object value) where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static bool Same(object left, object right)
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static bool TryValue<T>(object value, out T result)
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static global::System.Collections.Generic.IEnumerable<T> CastSequence<T>(global::System.Collections.IEnumerable source) where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+member S1Interop.Compiler.Generated.S1InteropNativeCast: public static global::System.Collections.Generic.IEnumerable<T> OfTypeSequence<T>(global::System.Collections.IEnumerable source) where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+member S1Interop.Compiler.Generated.S1InteropNativeDelegate: public static T Convert<T>(global::System.Delegate callback) where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+member S1Interop.Compiler.Generated.S1InteropNativeDelegate: public static void Add<T>(ref T location, T callback) where T : global::Il2CppSystem.Delegate
+member S1Interop.Compiler.Generated.S1InteropNativeDelegate: public static void Remove<T>(ref T location, T callback) where T : global::Il2CppSystem.Delegate
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo.Candidate: public Candidate(global::System.Type owner, string name, global::System.Reflection.FieldAttributes attributes, global::System.Func<global::System.Reflection.FieldInfo> factory)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo.Candidate: public readonly global::System.Func<global::System.Reflection.FieldInfo> Factory
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo.Candidate: public readonly global::System.Reflection.FieldAttributes Attributes
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo.Candidate: public readonly global::System.Type Owner
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo.Candidate: public readonly string Name
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public bool IsDefined(global::System.Type type, bool inherit)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public global::System.Reflection.FieldAttributes Attributes { get }
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public global::System.RuntimeFieldHandle FieldHandle { get }
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public global::System.Type DeclaringType { get }
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public global::System.Type FieldType { get }
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public global::System.Type ReflectedType { get }
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public object GetValue(object target)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public object[] GetCustomAttributes(bool inherit)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public object[] GetCustomAttributes(global::System.Type type, bool inherit)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public string Name { get }
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: override public void SetValue(object target, object value, global::System.Reflection.BindingFlags invokeAttr, global::System.Reflection.Binder binder, global::System.Globalization.CultureInfo culture)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: public static T ReadTraverse<T>(object root, string name, bool typeRoot, bool adaptCollections = false)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: public static global::System.Reflection.FieldInfo Create(global::System.Type declaringType, string name, global::System.Reflection.FieldAttributes attributes, global::System.Func<object, object> readValue = null, global::System.Func<object, object> writeValue = null)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: public static global::System.Reflection.FieldInfo Lookup(global::System.Type reflectedType, global::System.Type declaringType, string name, global::System.Reflection.FieldAttributes attributes, global::System.Reflection.BindingFlags flags, string requestedName, global::System.Func<object, object> readValue = null, global::System.Func<object, object> writeValue = null)
+member S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: public static global::System.Reflection.FieldInfo LookupCandidates(global::System.Type type, string name, global::System.Reflection.BindingFlags flags, bool harmony, global::System.Func<Candidate[]> createCandidates)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<T> Create<T>(int length) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<T> Create<T>(long length) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<T> Create<T>(uint length) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<T> Create<T>(ulong length) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<T> FromNative<T>(Base array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<T> Of<T>(T[] values) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static NA.Il2CppReferenceArray<TTarget> Covariant<TTarget, TSource>(NA.Il2CppReferenceArray<TSource> source) where TTarget : Base where TSource : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static S1InteropReferenceElements<T> Elements<T>(NA.Il2CppReferenceArray<T> array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static S1InteropReferenceElements<T>? NullableElements<T>(NA.Il2CppReferenceArray<T> array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static bool InstanceEquals(object left, object right)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static bool ObjectEquals(object left, object right)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int GetLength<T>(NA.Il2CppReferenceArray<T> array, int dimension) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int GetLowerBound<T>(NA.Il2CppReferenceArray<T> array, int dimension) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int GetUpperBound<T>(NA.Il2CppReferenceArray<T> array, int dimension) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int IdentityHash(object value)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int Index(long index)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int Index(uint index)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int Index(ulong index)
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static int Rank<T>(NA.Il2CppReferenceArray<T> array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static long LongLength<T>(NA.Il2CppReferenceArray<T> array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static object Clone<T>(NA.Il2CppReferenceArray<T> array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Clear<T>(NA.Il2CppReferenceArray<T> array) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Clear<T>(NA.Il2CppReferenceArray<T> array, int index, int length) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Copy<TSource, TDestination>(S1InteropReferenceArrayRef<TSource> sourceArray, S1InteropReferenceArrayRef<TDestination> destinationArray, int length) where TSource : Base where TDestination : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Copy<TSource, TDestination>(S1InteropReferenceArrayRef<TSource> sourceArray, S1InteropReferenceArrayRef<TDestination> destinationArray, long length) where TSource : Base where TDestination : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Copy<TSource, TDestination>(S1InteropReferenceArrayRef<TSource> sourceArray, int sourceIndex, S1InteropReferenceArrayRef<TDestination> destinationArray, int destinationIndex, int length) where TSource : Base where TDestination : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Copy<TSource, TDestination>(S1InteropReferenceArrayRef<TSource> sourceArray, long sourceIndex, S1InteropReferenceArrayRef<TDestination> destinationArray, long destinationIndex, long length) where TSource : Base where TDestination : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void CopyTo<TSource, TDestination>(NA.Il2CppReferenceArray<TSource> source, S1InteropReferenceArrayRef<TDestination> array, int index) where TSource : Base where TDestination : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void CopyTo<TSource, TDestination>(NA.Il2CppReferenceArray<TSource> source, S1InteropReferenceArrayRef<TDestination> array, long index) where TSource : Base where TDestination : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArray: public static void Resize<T>(ref NA.Il2CppReferenceArray<T> array, int newSize) where T : Base
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public NA.Il2CppReferenceArray<T> NativeArray { get }
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public T[] Managed { get }
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public bool IsManaged { get }
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public bool IsNull { get }
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public int Length { get }
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public static implicit operator S1InteropReferenceArrayRef<T>(NA.Il2CppReferenceArray<T> array)
+member S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public static implicit operator S1InteropReferenceArrayRef<T>(T[] array)
+member S1Interop.Compiler.Generated.S1InteropReferenceElements`1: public T this[int index] { get set }
+member S1Interop.Compiler.Generated.S1InteropReferenceElements`1: public int Length { get }
+member S1Interop.Compiler.Generated.S1InteropRuntimeContract: public static int AbiMajor { get }
+member S1Interop.Compiler.Generated.S1InteropRuntimeContract: public static int AbiMinor { get }
+member S1Interop.Compiler.Generated.S1InteropRuntimeContract: public static void Validate(int requiredMajor, int requiredMinor, string mod)
+member S1Interop.Compiler.Generated.S1InteropRuntimeContract: public static void Validate(string expected, string mod)
+type S1Interop.Compiler.Generated.IS1InteropDefaultEqualityComparer: public interface IS1InteropDefaultEqualityComparer
+type S1Interop.Compiler.Generated.IS1InteropNativeView: public interface IS1InteropNativeView
+type S1Interop.Compiler.Generated.S1InteropArray: public static class S1InteropArray
+type S1Interop.Compiler.Generated.S1InteropArrayRef`1: public readonly struct S1InteropArrayRef<T> where T : unmanaged
+type S1Interop.Compiler.Generated.S1InteropCoroutine: public static class S1InteropCoroutine
+type S1Interop.Compiler.Generated.S1InteropDictionaryComparer`1: public sealed class S1InteropDictionaryComparer<T> : SCG.IEqualityComparer<T>
+type S1Interop.Compiler.Generated.S1InteropDictionary`2.Enumerator: public struct Enumerator : SCG.IEnumerator<SCG.KeyValuePair<TKey, TValue>>, SC.IDictionaryEnumerator
+type S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection.Enumerator: public struct Enumerator : SCG.IEnumerator<TKey>
+type S1Interop.Compiler.Generated.S1InteropDictionary`2.KeyCollection: public sealed class KeyCollection : SCG.ICollection<TKey>, SCG.IReadOnlyCollection<TKey>, SC.ICollection
+type S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection.Enumerator: public struct Enumerator : SCG.IEnumerator<TValue>
+type S1Interop.Compiler.Generated.S1InteropDictionary`2.ValueCollection: public sealed class ValueCollection : SCG.ICollection<TValue>, SCG.IReadOnlyCollection<TValue>, SC.ICollection
+type S1Interop.Compiler.Generated.S1InteropDictionary`2: public sealed class S1InteropDictionary<TKey, TValue> : SCG.IDictionary<TKey, TValue>, SCG.IReadOnlyDictionary<TKey, TValue>, SC.IDictionary, IS1InteropNativeView
+type S1Interop.Compiler.Generated.S1InteropEqualityComparer`1: public sealed class S1InteropEqualityComparer<T> : global::System.Collections.Generic.EqualityComparer<T>, IS1InteropDefaultEqualityComparer where T : global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+type S1Interop.Compiler.Generated.S1InteropEventAccessorAttribute: public sealed class S1InteropEventAccessorAttribute : global::System.Attribute
+type S1Interop.Compiler.Generated.S1InteropEventRepair: public static class S1InteropEventRepair
+type S1Interop.Compiler.Generated.S1InteropFieldAccessorAttribute: public sealed class S1InteropFieldAccessorAttribute : global::System.Attribute
+type S1Interop.Compiler.Generated.S1InteropInjection: public static class S1InteropInjection
+type S1Interop.Compiler.Generated.S1InteropList`1.Enumerator: public struct Enumerator : SCG.IEnumerator<T>
+type S1Interop.Compiler.Generated.S1InteropList`1: public sealed class S1InteropList<T> : SCG.IList<T>, SCG.IReadOnlyList<T>, global::System.Collections.IList, IS1InteropNativeView
+type S1Interop.Compiler.Generated.S1InteropNativeCast: public static class S1InteropNativeCast
+type S1Interop.Compiler.Generated.S1InteropNativeDelegate: public static class S1InteropNativeDelegate
+type S1Interop.Compiler.Generated.S1InteropNativeFieldInfo.Candidate: public sealed class Candidate
+type S1Interop.Compiler.Generated.S1InteropNativeFieldInfo: public sealed class S1InteropNativeFieldInfo : global::System.Reflection.FieldInfo
+type S1Interop.Compiler.Generated.S1InteropReferenceArray: public static class S1InteropReferenceArray
+type S1Interop.Compiler.Generated.S1InteropReferenceArrayRef`1: public readonly struct S1InteropReferenceArrayRef<T> where T : Base
+type S1Interop.Compiler.Generated.S1InteropReferenceElements`1: public readonly struct S1InteropReferenceElements<T> where T : Base
+type S1Interop.Compiler.Generated.S1InteropRuntimeContract: public static class S1InteropRuntimeContract
