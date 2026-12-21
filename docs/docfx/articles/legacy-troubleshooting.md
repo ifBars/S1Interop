@@ -71,12 +71,12 @@ Use the short type name in code. See [Write code for both runtimes](dual-runtime
 **Fix:** Add the `PackageReference` to your `.csproj` and rebuild:
 
 ```xml
-<PackageReference Include="S1Interop.Generators" Version="0.1.0-alpha.4" PrivateAssets="all" />
+<PackageReference Include="S1Interop.Generators" Version="0.1.0" PrivateAssets="all" />
 ```
 
 After adding the reference, run a full build so the generator emits the declaration attributes and your project can recognise them.
 
-Alpha.2 and later support the .NET 8 SDK. Reference `S1Interop.Generators` version `0.1.0-alpha.4` and run `dotnet restore`. Projects pinned to alpha.1 require the .NET 9 SDK.
+Alpha.2 and later support the .NET 8 SDK. Reference `S1Interop.Generators` version `0.1.0` and run `dotnet restore`. Projects pinned to alpha.1 require the .NET 9 SDK.
 
 ## CS9057: generator references a newer compiler
 

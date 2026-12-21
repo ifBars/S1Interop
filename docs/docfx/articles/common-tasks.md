@@ -26,7 +26,7 @@ Run the builds one at a time. Close the game before replacing its mod DLL, then 
 To update an existing global installation to the version used by these guides:
 
 ```console
-dotnet tool update --global S1Interop --version 0.1.0-alpha.4
+dotnet tool update --global S1Interop --version 0.1.0
 ```
 
 This updates the tool used to create new projects. Existing projects keep their pinned compiler and build imports; a global update does not change them.
@@ -36,7 +36,7 @@ This updates the tool used to create new projects. Existing projects keep their 
 A compiler project pins its own tool version in `.config/dotnet-tools.json` and keeps a copy of the build files in `.s1interop`. Update both. From the project folder, in PowerShell:
 
 ```powershell
-dotnet tool update S1Interop --version 0.1.0-alpha.4
+dotnet tool update S1Interop --version 0.1.0
 dotnet tool run s1interop -- new ..\S1InteropFresh --apply
 Copy-Item ..\S1InteropFresh\.s1interop\S1Interop.Compiler.* .\.s1interop\ -Force
 Remove-Item ..\S1InteropFresh -Recurse -Force
