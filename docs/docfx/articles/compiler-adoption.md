@@ -52,6 +52,14 @@ The declared build is not copied to your output unless you add `Private="true"`.
 
 Pairing does not port the library. If a member is missing from the IL2CPP build, or its signature differs by more than the game types it names, the IL2CPP build reports a C# error at the call site.
 
+If you maintain such a library, you can find those members before your users do. Build any compiler project that references both of your builds for IL2CPP, then compare the builds with the reference lists that build wrote:
+
+```console
+dotnet tool run s1interop -- compiler check-pair --author libs/mono/S1API.dll --native libs/il2cpp/S1API.dll --author-references obj/Release/net6.0/s1interop-lowered/author-references.list --target-references obj/Release/net6.0/s1interop-lowered/target-references.list --baseline pair-baseline.txt
+```
+
+The command lists each public or protected part of the Mono build that the IL2CPP build lacks, declares with a different signature after game types are mapped to their `Il2Cpp` wrappers, or makes less accessible. Each gap has a one-line ID. Put the IDs you accept in the baseline file, one per line, and the command can gate CI: it exits 1 for a gap that is not in the baseline and for a baseline entry that no longer matches a gap. It compares signatures only. A clean result does not show that a member behaves the same on both runtimes.
+
 Start with unchanged author source. Both compiler outputs select existing `MONO` branches. Review `IL2CPP` and `!MONO` branches for independent features you need to bring into that author source. Framework symbols still follow the selected framework.
 
 ## Access non-public game members

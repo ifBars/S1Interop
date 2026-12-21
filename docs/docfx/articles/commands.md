@@ -52,6 +52,8 @@ s1interop compiler --help
 
 MSBuild invokes `compiler prepare-references`, `compiler verify-installations`, and `compiler lower` using explicit file manifests and output paths. These are build operations, not migration previews: preparation and lowering write their designated generated outputs. `compiler build-runtime --target-references <list> --output <file>` builds only the shared `S1Interop.Runtime.dll` for a set of IL2CPP references and prints its runtime ABI version. See the [source compiler guide](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for compiler behavior and compatibility limits.
 
+`compiler check-pair` is run by hand or in CI, not by MSBuild. It compares a prebuilt library's Mono and IL2CPP builds and reports public members that lowered source cannot bind against the IL2CPP build; see [prebuilt libraries with two builds](compiler-adoption.md#prebuilt-libraries-with-two-builds). It writes nothing except an optional JSON report.
+
 ## Dry-run and apply
 
 Project setup and migration commands default to dry-run mode unless `--apply` is provided. Use the dry-run output to inspect planned operations before writing source, project, solution, props, or target files. Compiler build commands write generated outputs directly, as described above.

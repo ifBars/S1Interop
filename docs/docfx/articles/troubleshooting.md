@@ -20,6 +20,8 @@ Doctor checks local reference availability. The build's installation verifier ch
 
 `CS7069` naming a game type at a call into a prebuilt library means the IL2CPP compilation still sees the library's Mono build. Declare its IL2CPP build as shown in [prebuilt libraries with two builds](compiler-adoption.md#prebuilt-libraries-with-two-builds).
 
+`S1C911` and `S1C912` come from `compiler check-pair`, which library authors run on their own two builds. `S1C911` lists gaps that are not in the baseline: fix the IL2CPP build or accept the IDs in the baseline. `S1C912` lists baseline entries that no longer match a gap: remove them.
+
 ## Ordinary game source fails in the native build
 
 Compiler projects should keep their ordinary `ScheduleOne.*` imports. Verify that the project imports both compiler build files and builds through its pinned tool. Keep your ordinary author source and report unsupported compiler operations with a small reproducer.

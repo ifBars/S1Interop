@@ -16,6 +16,7 @@ internal static class CompilerCommand
             Console.WriteLine("s1interop compiler verify-installations --mono-game-path <install> --il2cpp-game-path <install> [--report <json>]");
             Console.WriteLine("s1interop compiler prepare-references --references <list> --output <directory>");
             Console.WriteLine("s1interop compiler build-runtime --target-references <list> --output <file>");
+            Console.WriteLine(PairSurfaceCheck.Usage);
             return 0;
         }
 
@@ -27,8 +28,10 @@ internal static class CompilerCommand
                 return ReferencePreparation.Run(args[1..]);
             if (args[0] == "build-runtime")
                 return RuntimeBuildCommand.Run(args[1..]);
+            if (args[0] == "check-pair")
+                return PairSurfaceCheck.Run(args[1..]);
             if (args[0] != "lower")
-                throw new ArgumentException($"Unknown command '{args[0]}'. Expected lower, build-runtime, prepare-references, or verify-installations.");
+                throw new ArgumentException($"Unknown command '{args[0]}'. Expected lower, build-runtime, check-pair, prepare-references, or verify-installations.");
 
             var options = ParseOptions(args[1..]);
             string outputDirectory = Path.GetFullPath(Required(options, "output"));
