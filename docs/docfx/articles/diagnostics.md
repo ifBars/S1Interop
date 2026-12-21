@@ -20,12 +20,14 @@ Some library members name a game type in their signature, such as a method that 
 ScheduleOne.NPCs.NPC gameNpc = npc.ToS1(); // S1IC050 in an ordinary build
 ```
 
+The warning is a reminder, not a sign that the code is wrong. Building a mod once per runtime and handling the type difference yourself, for example behind `#if`, keeps working exactly as before. Such a mod suppresses the warning once in its project file.
+
 The warning is reported for calls and method groups of methods that the library marked. It is not reported in a source compiler project, where the same source produces both runtimes, or inside the library that declares the member.
 
 | You want | Do this |
 | --- | --- |
+| A separate build per runtime, handled yourself | Keep the call and add `<NoWarn>$(NoWarn);S1IC050</NoWarn>` to the project. Nothing else changes. |
 | One source for both runtimes | Build the mod as a [compiler project](compiler-adoption.md) and pair the library's two builds with `S1InteropNativeReference`. |
-| A separate build per runtime | Keep the call and suppress the warning with `<NoWarn>$(NoWarn);S1IC050</NoWarn>`. |
 | No dependency on game types | Use the library's wrapper members and remove the call. |
 
 A library opts in by declaring an attribute class named `DirectGameAccessAttribute`, in any namespace, and applying it to those methods:

@@ -7,7 +7,8 @@ namespace S1Interop.Analyzers;
 
 /// <summary>
 /// Warns when a mod uses a library member marked <c>[DirectGameAccess]</c> in a build that the S1Interop source
-/// compiler does not drive, because that build only works on the runtime it was compiled for.
+/// compiler does not drive, because that build only works on the runtime it was compiled for. Mods that build once
+/// per runtime and handle the difference themselves are expected to suppress the warning.
 /// </summary>
 /// <remarks>
 /// A library opts in by declaring an attribute class named <c>DirectGameAccessAttribute</c> in any namespace and
@@ -26,8 +27,8 @@ public sealed class DirectGameAccessAnalyzer : DiagnosticAnalyzer
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
         DiagnosticId,
-        "Direct game access ties this build to one runtime",
-        "'{0}' uses a game type that differs between Mono and IL2CPP, so this build only works on the runtime it was compiled for. Build with the S1Interop source compiler, or suppress S1IC050 if you ship a separate build per runtime.",
+        "Direct game access needs a build per runtime",
+        "'{0}' uses a game type that is a different type on Mono and IL2CPP. If you already build this mod once per runtime and handle the difference yourself, nothing is wrong: suppress S1IC050. To build both runtimes from one source instead, use the S1Interop source compiler.",
         "Compatibility",
         DiagnosticSeverity.Warning,
         isEnabledByDefault: true,
