@@ -22,6 +22,7 @@ These are tested categories, not a promise that every use of them works. The com
 ## What still needs work
 
 - **Reflection:** computed types, unsupported dynamic field representations, escaped reflection descriptors, and stored or chained Harmony Traverse calls have gaps.
+- **`Guid` values from the game:** a `Guid` that comes from a game member is a different type on IL2CPP than one your own code creates, and the compiler does not convert between them. Comparing a game `GUID` with `Guid.Parse(...)` fails the IL2CPP build with `CS0019: Operator '==' cannot be applied to operands of type 'Guid' and 'Guid'`, and assigning one to a `Guid` local fails with `CS0029`. Comparing two game values works. Otherwise compare `ToString()` results, or keep the value in a `var` local. Other `System` value types that the game exposes may behave the same way.
 - **Collections and callbacks:** some generic, array, and collection flows across game or library boundaries remain unsupported.
 - **Unity components and assets:** arbitrary serialized fields, prefab scripts, and AssetBundle integration are not fully covered.
 - **Existing libraries:** prebuilt dependencies don't become compatible just because your mod uses the compiler.
