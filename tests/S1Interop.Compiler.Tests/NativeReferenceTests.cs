@@ -64,6 +64,8 @@ internal static class NativeReferenceTests
                   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
                   <Target Name="ResolveReferences">
                     <ItemGroup>
+                      <_S1CompilerPublicMonoAssembly Include="game\Shared.dll" Condition="'$(GameShipsShared)'=='true'" />
+                      <ReferencePath Include="package\Shared.dll" Condition="'$(GameShipsShared)'=='true'" />
                       <ReferencePath Include="mono\Library.dll;other\Library.Extra.dll;other\Other.dll" />
                       <ReferencePathWithRefAssemblies Include="@(ReferencePath)" />
                       <ReferenceCopyLocalPaths Include="mono\Library.dll;mono\Library.pdb;other\Other.dll" />
@@ -81,6 +83,11 @@ internal static class NativeReferenceTests
             var copied = Items(root, "Il2Cpp", nativePrivate: true);
             Expect(copied, "ReferenceCopyLocalPaths", "other/Other.dll", "native/Library.dll");
 
+            // A package assembly the Mono game also ships: author binding takes the game's copy, as the Mono build does.
+            var shared = Items(root, "Il2Cpp", nativePrivate: false, "-p:GameShipsShared=true");
+            Expect(shared, "_S1CompilerAuthorReference", "mono/Library.dll", "other/Library.Extra.dll", "other/Other.dll", "game/Shared.dll");
+            Expect(shared, "ReferencePath", "package/Shared.dll", "other/Library.Extra.dll", "other/Other.dll", "native/Library.dll");
+
             var mono = Items(root, "Mono", nativePrivate: true);
             Expect(mono, "ReferencePath", "mono/Library.dll", "other/Library.Extra.dll", "other/Other.dll");
             Expect(mono, "ReferenceCopyLocalPaths", "mono/Library.dll", "mono/Library.pdb", "other/Other.dll");
@@ -97,7 +104,7 @@ internal static class NativeReferenceTests
         return path;
     }
 
-    private static Dictionary<string, string[]> Items(string root, string configuration, bool nativePrivate)
+    private static Dictionary<string, string[]> Items(string root, string configuration, bool nativePrivate, params string[] extra)
     {
         var start = new ProcessStartInfo("dotnet")
         {
@@ -108,6 +115,7 @@ internal static class NativeReferenceTests
             "-p:Configuration=" + configuration, "-p:NativePrivate=" + nativePrivate,
             "-getItem:ReferencePath,ReferencePathWithRefAssemblies,ReferenceCopyLocalPaths,_S1CompilerAuthorReference" })
             start.ArgumentList.Add(argument);
+        foreach (string argument in extra) start.ArgumentList.Add(argument);
         using var process = Process.Start(start)!;
         var output = process.StandardOutput.ReadToEndAsync();
         var error = process.StandardError.ReadToEndAsync();

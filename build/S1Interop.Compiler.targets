@@ -108,13 +108,17 @@
        ships separate Mono and IL2CPP builds whose public signatures name game types. -->
   <Target Name="S1InteropPairNativeReferences" DependsOnTargets="ResolveReferences"
     Condition="'$(S1InteropCompilerRuntime)'=='Il2Cpp' and '$(DesignTimeBuild)'!='true'">
-    <ItemGroup>
-      <_S1CompilerAuthorReference Include="@(ReferencePath)" Exclude="@(_S1CompilerPublicNativeAssembly)" />
-      <_S1CompilerAuthorReference Include="@(_S1CompilerPublicMonoAssembly)" />
-    </ItemGroup>
     <PropertyGroup>
+      <_S1CompilerMonoReferenceNames>;@(_S1CompilerPublicMonoAssembly->'%(Filename)');</_S1CompilerMonoReferenceNames>
       <_S1CompilerNativeReferenceNames>;@(S1InteropNativeReference->'%(Filename)');</_S1CompilerNativeReferenceNames>
     </PropertyGroup>
+    <ItemGroup>
+      <!-- An assembly the Mono game ships, such as Newtonsoft.Json, can also arrive from a package. The Mono build
+           resolves that conflict to the game's copy, so author binding uses the same one. -->
+      <_S1CompilerAuthorReference Include="@(ReferencePath)" Exclude="@(_S1CompilerPublicNativeAssembly)"
+        Condition="!$([System.String]::Copy('$(_S1CompilerMonoReferenceNames)').Contains(';%(ReferencePath.Filename);'))" />
+      <_S1CompilerAuthorReference Include="@(_S1CompilerPublicMonoAssembly)" />
+    </ItemGroup>
     <ItemGroup Condition="'@(S1InteropNativeReference)'!=''">
       <_S1CompilerPairedReference Include="@(ReferencePath)"
         Condition="$([System.String]::Copy('$(_S1CompilerNativeReferenceNames)').Contains(';%(ReferencePath.Filename);'))" />
