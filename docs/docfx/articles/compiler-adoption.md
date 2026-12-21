@@ -48,6 +48,8 @@ You keep writing against the Mono build. It is what the editor, the Mono output 
 
 A library with one build for both runtimes, or whose public API never names a game type, needs only the normal reference.
 
+A NuGet package can declare the item for you. If the package ships its IL2CPP build outside `lib` and adds `S1InteropNativeReference` in its `build/<PackageId>.targets`, a `PackageReference` is all your project needs.
+
 The declared build is not copied to your output unless you add `Private="true"`. Players still install the library's own release for their runtime.
 
 Pairing does not port the library. If a member is missing from the IL2CPP build, or its signature differs by more than the game types it names, the IL2CPP build reports a C# error at the call site.
