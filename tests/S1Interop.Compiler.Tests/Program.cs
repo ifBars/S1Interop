@@ -1118,6 +1118,7 @@ var tests = new (string Name, Action Test)[]
         }
         """, 71)),
     ("CompilerAuthoringDefinesAreStableAcrossBackends", AuthoringDefineTests.Run),
+    ("CompilerBuildFilesEvaluateOnFrameworkMSBuild", S1Interop.Compiler.Tests.BuildFileHostTests.AvoidsCoreOnlyPropertyFunctions),
     ("DefaultCompilerScaffoldIsPinnedAndNonDestructive", ScaffoldingTests.Run),
     ("ArrayNativeDelegateFactoriesConstructorsAndExtensions", () => Verify("""
         using System;

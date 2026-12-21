@@ -50,7 +50,7 @@
     <Error Code="S1C904" Condition="'$(S1InteropCompilerUseLocalTool)'!='true' and !Exists('$(S1InteropCompilerTool)')"
       Text="Build src/S1Interop.Cli/S1Interop.Cli.csproj in Release before building a compiler-enabled mod." />
     <PropertyGroup>
-      <_S1CompilerReferenceRoot>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)s1interop-references', '$(MSBuildProjectDirectory)'))</_S1CompilerReferenceRoot>
+      <_S1CompilerReferenceRoot>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 's1interop-references'))</_S1CompilerReferenceRoot>
     </PropertyGroup>
     <MakeDir Directories="$(_S1CompilerReferenceRoot)" />
     <WriteLinesToFile File="$(_S1CompilerReferenceRoot)\mono.list" Lines="@(_S1CompilerMonoAssembly->'%(FullPath)')" Overwrite="true" Encoding="UTF-8" WriteOnlyWhenDifferent="true" />
@@ -141,7 +141,7 @@
     <Error Code="S1C904" Condition="'$(S1InteropCompilerUseLocalTool)'!='true' and !Exists('$(S1InteropCompilerTool)')"
       Text="Build src/S1Interop.Cli/S1Interop.Cli.csproj in Release before building a compiler-enabled mod." />
     <PropertyGroup>
-      <_S1CompilerOutput>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)s1interop-lowered', '$(MSBuildProjectDirectory)'))</_S1CompilerOutput>
+      <_S1CompilerOutput>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 's1interop-lowered'))</_S1CompilerOutput>
     </PropertyGroup>
     <MakeDir Directories="$(_S1CompilerOutput)" />
     <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="$(_S1CompilerCommand) compiler verify-installations --mono-game-path &quot;$(MonoGamePath)&quot; --il2cpp-game-path &quot;$(Il2CppGamePath)&quot; --report &quot;$(_S1CompilerOutput)\versions.json&quot;" />
