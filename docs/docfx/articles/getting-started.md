@@ -21,7 +21,7 @@ Check that the list includes an `8.0` SDK.
 ## Install S1Interop
 
 ```console
-dotnet tool install --global S1Interop --version 0.1.0-alpha.3
+dotnet tool install --global S1Interop --version 0.1.0-alpha.4
 s1interop --version
 ```
 

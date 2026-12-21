@@ -8,7 +8,7 @@ public static class S1InteropPackageInfo
     /// <summary>
     /// Gets the current alpha version used by the CLI, generator and analyzer packages.
     /// </summary>
-    public const string AlphaPackageVersion = "0.1.0-alpha.3";
+    public const string AlphaPackageVersion = "0.1.0-alpha.4";
 
     /// <summary>
     /// Gets the NuGet package ID for the Roslyn generator package.

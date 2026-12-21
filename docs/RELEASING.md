@@ -1,6 +1,6 @@
 # Release readiness
 
-The current published version is **0.1.0-alpha.3**. It is experimental, not a stable release. Do not reuse a published version for changed package contents.
+The current published version is **0.1.0-alpha.4**. It is experimental, not a stable release. Do not reuse a published version for changed package contents.
 
 ## Primary workflow
 
@@ -9,6 +9,11 @@ The `S1Interop` tool package provides one `s1interop` command, including the sou
 Compiler projects use Mono game metadata for authoring. IL2CPP builds also require the matching native installation and generated interop assemblies. Runtime selection chooses the output; it does not switch mod source to an IL2CPP conditional branch. Existing source selects `MONO` for both outputs. See [Source compiler](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for tested behaviors and unresolved compatibility gaps.
 
 The compiler starter does not depend on `S1Interop.Generators` or automatically deploy into a game. IL2CPP compiler outputs include the shared `S1Interop.Runtime.dll`. Follow the [distribution guide](https://github.com/ifBars/S1Interop/blob/main/docs/docfx/articles/distributing-mods.md) for files and placement.
+
+## Alpha.4 changes
+
+- The new `S1Interop.Analyzers` package holds analyzers only. Its first rule, `S1IC050`, warns when a mod calls a library member marked `[DirectGameAccess]` in a build the source compiler does not drive.
+- The tool, the compiler, the generator package and runtime ABI 1.0 are unchanged apart from the version. Existing compiler projects do not need new build files.
 
 ## Alpha.3 changes
 
