@@ -15,7 +15,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>s1interop</ToolCommandName>
     <PackageId>S1Interop</PackageId>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.3</Version>
     <Authors>ifBars</Authors>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <Description>Write Schedule One mods from one C# source with automatic Mono/IL2CPP compiler adaptation, project setup, diagnostics, and migration tools.</Description>

@@ -10,7 +10,7 @@
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <PackageId>S1Interop.Generators</PackageId>
-    <Version>0.1.0-alpha.2</Version>
+    <Version>0.1.0-alpha.3</Version>
     <Authors>ifBars</Authors>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <Description>Roslyn diagnostics and opt-in generated interop helpers for Schedule One Mono and IL2CPP mods.</Description>

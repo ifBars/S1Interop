@@ -10,7 +10,7 @@ _layout: landing
     <a class="s1interop-action s1interop-action-primary" href="articles/getting-started.md">Install S1Interop</a>
     <a class="s1interop-action" href="articles/compiler-adoption.md">Bring an existing mod</a>
   </div>
-  <p>The compiler is experimental. Start with the alpha.2 source candidate described in the installation guide.</p>
+  <p>The compiler is experimental. Start with the alpha.3 source candidate described in the installation guide.</p>
 </section>
 
 <section class="s1interop-section">

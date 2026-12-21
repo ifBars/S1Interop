@@ -26,10 +26,25 @@ Run the builds one at a time. Close the game before replacing its mod DLL, then 
 To update an existing global installation to the version used by these guides:
 
 ```console
-dotnet tool update --global S1Interop --version 0.1.0-alpha.2
+dotnet tool update --global S1Interop --version 0.1.0-alpha.3
 ```
 
 This updates the tool used to create new projects. Existing projects keep their pinned compiler and build imports; a global update does not change them.
+
+## Update an existing project
+
+A compiler project pins its own tool version in `.config/dotnet-tools.json` and keeps a copy of the build files in `.s1interop`. Update both. From the project folder, in PowerShell:
+
+```powershell
+dotnet tool update S1Interop --version 0.1.0-alpha.3
+dotnet tool run s1interop -- new ..\S1InteropFresh --apply
+Copy-Item ..\S1InteropFresh\.s1interop\S1Interop.Compiler.* .\.s1interop\ -Force
+Remove-Item ..\S1InteropFresh -Recurse -Force
+```
+
+The first command updates the pinned tool. The others create a throwaway project with the new tool, copy its two build files over yours, and delete it. No command refreshes `.s1interop` in place yet.
+
+Then delete the project's `bin` and `obj` folders, rebuild both runtimes, and ship the IL2CPP output with the `S1Interop.Runtime.dll` produced by that build. From alpha.3 the runtime is versioned, and a mod built with alpha.2 or earlier does not load with it; see [Test and distribute](distributing-mods.md).
 
 ## Restore a fresh checkout
 

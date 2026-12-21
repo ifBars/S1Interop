@@ -1,6 +1,6 @@
 # Release readiness
 
-The current published version is **0.1.0-alpha.2**. It is experimental, not a stable release. Do not reuse a published version for changed package contents.
+The current published version is **0.1.0-alpha.3**. It is experimental, not a stable release. Do not reuse a published version for changed package contents.
 
 ## Primary workflow
 
@@ -9,6 +9,13 @@ The `S1Interop` tool package provides one `s1interop` command, including the sou
 Compiler projects use Mono game metadata for authoring. IL2CPP builds also require the matching native installation and generated interop assemblies. Runtime selection chooses the output; it does not switch mod source to an IL2CPP conditional branch. Existing source selects `MONO` for both outputs. See [Source compiler](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for tested behaviors and unresolved compatibility gaps.
 
 The compiler starter does not depend on `S1Interop.Generators` or automatically deploy into a game. IL2CPP compiler outputs include the shared `S1Interop.Runtime.dll`. Follow the [distribution guide](https://github.com/ifBars/S1Interop/blob/main/docs/docfx/articles/distributing-mods.md) for files and placement.
+
+## Alpha.3 changes
+
+- The shared `S1Interop.Runtime.dll` has a runtime ABI version (1.0) in place of an exact build signature. Mods built with alpha.2 or earlier must be rebuilt.
+- `S1InteropNativeReference` pairs a prebuilt library's Mono and IL2CPP builds; `compiler check-pair` reports members that do not map between them; `compiler build-runtime` builds the shared runtime without lowering a mod.
+- Compiler build files evaluate under .NET Framework MSBuild, so projects load and build in Visual Studio.
+- Existing compiler projects pick up build-file fixes only by replacing their `.s1interop` build files along with the pinned tool.
 
 ## Alpha.2 changes
 

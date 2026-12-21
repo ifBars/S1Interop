@@ -20,13 +20,13 @@ dotnet restore .\S1Interop.sln
 dotnet build .\S1Interop.sln -c Release --no-restore
 dotnet pack .\src\S1Interop.Cli\S1Interop.Cli.csproj -c Release --no-build -o .\artifacts\packages
 $env:NUGET_PACKAGES = "$PWD\artifacts\candidate-cache"
-dotnet tool install S1Interop --tool-path .\.tools --add-source .\artifacts\packages --version 0.1.0-alpha.2
+dotnet tool install S1Interop --tool-path .\.tools --add-source .\artifacts\packages --version 0.1.0-alpha.3
 $env:PATH = "$PWD\.tools;$env:PATH"
 $candidateFeed = (Resolve-Path .\artifacts\packages).Path
 s1interop --version
 ```
 
-Expect `S1Interop 0.1.0-alpha.2`. Keep this PowerShell window open while testing the local package.
+Expect `S1Interop 0.1.0-alpha.3`. Keep this PowerShell window open while testing the local package.
 
 Use the installed tool to create a temporary mod outside the checkout. In that mod directory, restore with `dotnet tool restore --add-source $candidateFeed`, then follow [Build your first mod](../articles/first-mod.md) from game setup onward. A new terminal must set `$candidateFeed` to the absolute package directory again.
 
