@@ -40,7 +40,7 @@ public sealed class DirectGameAccessAttribute : Attribute { }
 It then references the package so that mods receive the analyzer too:
 
 ```xml
-<PackageReference Include="S1Interop.Analyzers" Version="0.1.0-alpha.4" PrivateAssets="none" />
+<PackageReference Include="S1Interop.Analyzers" Version="0.1.0" PrivateAssets="none" />
 ```
 
 `PrivateAssets="none"` matters: by default NuGet keeps a library's analyzers and build files to itself.

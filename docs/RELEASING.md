@@ -1,6 +1,6 @@
 # Release readiness
 
-The current published version is **0.1.0-alpha.4**. It is experimental, not a stable release. Do not reuse a published version for changed package contents.
+The current published version is **0.1.0**. It is experimental, not a stable release. Do not reuse a published version for changed package contents.
 
 ## Primary workflow
 
@@ -9,6 +9,12 @@ The `S1Interop` tool package provides one `s1interop` command, including the sou
 Compiler projects use Mono game metadata for authoring. IL2CPP builds also require the matching native installation and generated interop assemblies. Runtime selection chooses the output; it does not switch mod source to an IL2CPP conditional branch. Existing source selects `MONO` for both outputs. See [Source compiler](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for tested behaviors and unresolved compatibility gaps.
 
 The compiler starter does not depend on `S1Interop.Generators` or automatically deploy into a game. IL2CPP compiler outputs include the shared `S1Interop.Runtime.dll`. Follow the [distribution guide](https://github.com/ifBars/S1Interop/blob/main/docs/docfx/articles/distributing-mods.md) for files and placement.
+
+## 0.1.0 changes
+
+- First version without a prerelease label. The tool, the compiler and runtime ABI 1.0 are the ones alpha.3 and alpha.4 shipped; the label changes so that stable libraries such as S1API can depend on `S1Interop.Analyzers` without a prerelease dependency.
+- `S1IC050` says plainly that a mod which builds once per runtime can keep doing so and suppress the warning.
+- The compiler remains experimental. The gates below still decide what the documentation may claim.
 
 ## Alpha.4 changes
 
@@ -89,7 +95,7 @@ This builds in a temporary project and does not deploy the result. Keep propriet
 | Release contract | State supported SDK/game/loader versions, tested scope, known failures and changes since the previous package. |
 | Public artifacts | Verify the tag, GitHub release assets, NuGet package versions and hosted documentation after publication. |
 
-Portable tests and compilation do not complete gameplay gates. Retain alpha status until the required evidence is reviewed. Publish a non-proprietary summary of the validated matrix.
+Portable tests and compilation do not complete gameplay gates. Keep the experimental notice until the required evidence is reviewed. Publish a non-proprietary summary of the validated matrix.
 
 ## Publication sequence
 

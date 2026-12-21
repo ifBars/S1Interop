@@ -30,7 +30,7 @@ They inspect project structure and known source risks without editing files. The
 To add the older generator diagnostics to normal builds, reference its package:
 
 ```xml
-<PackageReference Include="S1Interop.Generators" Version="0.1.0-alpha.4" PrivateAssets="all" />
+<PackageReference Include="S1Interop.Generators" Version="0.1.0" PrivateAssets="all" />
 ```
 
 In the mod project, run `dotnet restore`. Keep package versions pinned. The package can emit runtime helpers when it recognizes the target runtime. It does not enable source compiler adaptation.

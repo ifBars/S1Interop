@@ -12,7 +12,7 @@
     <!-- Release notes under docs/releases record new rules; the repository keeps no analyzer release-tracking files. -->
     <NoWarn>$(NoWarn);RS2008</NoWarn>
     <PackageId>S1Interop.Analyzers</PackageId>
-    <Version>0.1.0-alpha.4</Version>
+    <Version>0.1.0</Version>
     <Authors>ifBars</Authors>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <Description>Roslyn diagnostics for Schedule One mods and libraries that work with S1Interop. Emits no code.</Description>

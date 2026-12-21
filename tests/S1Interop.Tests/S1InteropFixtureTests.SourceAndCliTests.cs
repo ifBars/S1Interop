@@ -221,7 +221,10 @@ internal sealed partial class S1InteropFixtureTests
             "S1InteropPackageInfo.AnalyzersPackageVersion should match the analyzer package project.");
         Assert(
             S1InteropPackageInfo.CreateLocalGeneratorsPackageVersion(new DateTimeOffset(2026, 7, 4, 1, 2, 3, 456, TimeSpan.Zero))
-                .StartsWith($"{S1InteropPackageInfo.GeneratorsPackageVersion}.local.", StringComparison.Ordinal),
+                .StartsWith(
+                    S1InteropPackageInfo.GeneratorsPackageVersion +
+                    (S1InteropPackageInfo.GeneratorsPackageVersion.Contains('-') ? ".local." : "-local."),
+                    StringComparison.Ordinal),
             "Local generator package versions should be derived from the public generator package version.");
     }
 

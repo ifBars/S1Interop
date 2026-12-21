@@ -8,7 +8,7 @@ public static class S1InteropPackageInfo
     /// <summary>
     /// Gets the current alpha version used by the CLI, generator and analyzer packages.
     /// </summary>
-    public const string AlphaPackageVersion = "0.1.0-alpha.4";
+    public const string AlphaPackageVersion = "0.1.0";
 
     /// <summary>
     /// Gets the NuGet package ID for the Roslyn generator package.
@@ -56,5 +56,6 @@ public static class S1InteropPackageInfo
     /// <param name="timestamp">The timestamp to embed in the local version suffix.</param>
     /// <returns>A package version based on <see cref="GeneratorsPackageVersion"/> with a local timestamp suffix.</returns>
     public static string CreateLocalGeneratorsPackageVersion(DateTimeOffset timestamp) =>
-        $"{GeneratorsPackageVersion}.local.{timestamp:yyyyMMddHHmmssfff}";
+        // A stable version has no prerelease label to extend, and "1.2.3.local.x" is not a valid package version.
+        $"{GeneratorsPackageVersion}{(GeneratorsPackageVersion.Contains('-') ? "." : "-")}local.{timestamp:yyyyMMddHHmmssfff}";
 }
