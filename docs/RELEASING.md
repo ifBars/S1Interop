@@ -52,6 +52,7 @@ dotnet run --project .\tests\S1Interop.Tests -c Release --no-build -- --portable
 dotnet run --project .\tests\S1Interop.Compiler.Tests -c Release --no-build
 dotnet pack .\src\S1Interop.Cli -c Release --no-build -o .\artifacts\packages
 dotnet pack .\src\S1Interop.Generators -c Release --no-build -o .\artifacts\packages
+dotnet pack .\src\S1Interop.Analyzers -c Release --no-build -o .\artifacts\packages
 ./tests/Test-CompilerPackage.ps1 -PackageDirectory artifacts/packages
 ./tests/Test-Packages.ps1
 dotnet tool restore
@@ -59,7 +60,7 @@ dotnet tool run docfx .\docs\docfx\docfx.json --warningsAsErrors
 git diff --check
 ```
 
-Both package scripts require Windows and a .NET 8 SDK. They use isolated tool/package caches so a published package cannot mask a candidate defect. `Test-CompilerPackage.ps1` checks default project creation, pinned restore, compiler help and reference preparation. With game paths, it also checks saved setup, doctor and both builds. `Test-Packages.ps1` validates the explicitly selected legacy generator scaffold and its documentation sample against a small loader contract. Neither portable package lane proves live MelonLoader or gameplay behavior.
+Both package scripts require Windows and a .NET 8 SDK. They use isolated tool/package caches so a published package cannot mask a candidate defect. `Test-CompilerPackage.ps1` checks default project creation, pinned restore, compiler help and reference preparation. With game paths, it also checks saved setup, doctor and both builds. `Test-Packages.ps1` validates the explicitly selected legacy generator scaffold and its documentation sample against a small loader contract. It also checks that a mod receives the analyzer package through a library and gets `S1IC050` only in an ordinary build. Neither portable package lane proves live MelonLoader or gameplay behavior.
 
 For local compiler validation against owned, matching game installations:
 
@@ -87,10 +88,10 @@ Portable tests and compilation do not complete gameplay gates. Retain alpha stat
 
 ## Publication sequence
 
-1. Keep both package versions and `S1InteropPackageInfo` aligned. Update installation examples and `docs/releases/<version>.md` for the chosen version. The workflow uses that file as the GitHub release body when present.
+1. Keep all three package versions and `S1InteropPackageInfo` aligned. Update installation examples and `docs/releases/<version>.md` for the chosen version. The workflow uses that file as the GitHub release body when present.
 2. Review the candidate changes and land the release commit after CI and documentation checks pass.
-3. When publication is authorized, push the matching `v<version>` tag. The release workflow runs compiler contracts, both package lanes and documentation validation before publishing.
-4. Confirm both packages are downloadable, compare published artifacts with the validated packages, repeat fresh installation against NuGet.org and check hosted docs.
+3. When publication is authorized, push the matching `v<version>` tag. The release workflow runs compiler contracts, the package lanes and documentation validation before publishing.
+4. Confirm all three packages are downloadable, compare published artifacts with the validated packages, repeat fresh installation against NuGet.org and check hosted docs.
 5. Remove the candidate/unpublished notice only after public verification succeeds. Keep unsupported paths explicit.
 
-NuGet publication of two packages is not atomic. If only one publishes, inspect the workflow and feed before retrying. Never repack different contents under an already published version.
+NuGet publication of three packages is not atomic. If only some publish, inspect the workflow and feed before retrying. Never repack different contents under an already published version.

@@ -30,10 +30,12 @@ jobs:
           $version = "${{ github.ref_name }}".TrimStart("v")
           $cliProject = [xml](Get-Content -Raw "src\S1Interop.Cli\S1Interop.Cli.csproj")
           $generatorProject = [xml](Get-Content -Raw "src\S1Interop.Generators\S1Interop.Generators.csproj")
+          $analyzerProject = [xml](Get-Content -Raw "src\S1Interop.Analyzers\S1Interop.Analyzers.csproj")
           $cliVersion = [string]$cliProject.Project.PropertyGroup.Version
           $generatorVersion = [string]$generatorProject.Project.PropertyGroup.Version
-          if ($cliVersion -ne $version -or $generatorVersion -ne $version) {
-            throw "Tag version $version does not match CLI $cliVersion and generator $generatorVersion."
+          $analyzerVersion = [string]$analyzerProject.Project.PropertyGroup.Version
+          if ($cliVersion -ne $version -or $generatorVersion -ne $version -or $analyzerVersion -ne $version) {
+            throw "Tag version $version does not match CLI $cliVersion, generator $generatorVersion and analyzer $analyzerVersion."
           }
           "PACKAGE_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
@@ -56,12 +58,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet pack src\S1Interop.Generators\S1Interop.Generators.csproj --no-build --configuration Release --output artifacts\packages
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet pack src\S1Interop.Analyzers\S1Interop.Analyzers.csproj --no-build --configuration Release --output artifacts\packages
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Test packaged compiler workflow on .NET 8
         shell: pwsh
         run: ./tests/Test-CompilerPackage.ps1 -PackageDirectory artifacts/packages
 
-      - name: Test legacy generator package compatibility on .NET 8
+      - name: Test legacy generator and analyzer packages on .NET 8
         shell: pwsh
         run: ./tests/Test-Packages.ps1
 
@@ -79,6 +83,8 @@ jobs:
           dotnet nuget push "artifacts\packages\S1Interop.Generators.$env:PACKAGE_VERSION.nupkg" --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet nuget push "artifacts\packages\S1Interop.$env:PACKAGE_VERSION.nupkg" --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet nuget push "artifacts\packages\S1Interop.Analyzers.$env:PACKAGE_VERSION.nupkg" --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Create GitHub release
         shell: pwsh
@@ -89,6 +95,7 @@ jobs:
             "release", "create", "${{ github.ref_name }}",
             "artifacts\packages\S1Interop.$env:PACKAGE_VERSION.nupkg",
             "artifacts\packages\S1Interop.Generators.$env:PACKAGE_VERSION.nupkg",
+            "artifacts\packages\S1Interop.Analyzers.$env:PACKAGE_VERSION.nupkg",
             "--verify-tag",
             "--title", "S1Interop $env:PACKAGE_VERSION"
           )

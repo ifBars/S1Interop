@@ -2,11 +2,46 @@
 
 S1Interop turns common IL2CPP runtime failures into compile-time feedback.
 
-Compiler projects report `S1IC` diagnostics through the pinned tool invoked by MSBuild. Start with [compiler troubleshooting](troubleshooting.md#ordinary-game-source-fails-in-the-native-build) and the [source compiler guide](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for those diagnostics. Installing the generator package is not a fix for unsupported compiler adaptation.
+Compiler projects report most `S1IC` diagnostics through the pinned tool invoked by MSBuild. `S1IC050` is the exception: an analyzer reports it in ordinary builds, as described under [library diagnostics](#library-diagnostics). Start with [compiler troubleshooting](troubleshooting.md#ordinary-game-source-fails-in-the-native-build) and the [source compiler guide](https://github.com/ifBars/S1Interop/blob/main/docs/SOURCE_COMPILER.md) for those diagnostics. Installing the generator package is not a fix for unsupported compiler adaptation.
 
 ## Event repair startup failures
 
 `S1IC040` means the generated event repair cannot validate its runtime prerequisites. A wrapper hash or module-ID mismatch requires rebuilding the mod and its compiler-built dependencies against the installed, matching game versions, then deploying their matching `S1Interop.Runtime.dll`. An unavailable IL2CPP domain or unattached loader thread means the assembly initialized outside its supported game-loader context. These are startup failures; the runtime does not silently apply a repair to an unverified image.
+
+## Library diagnostics
+
+The `S1Interop.Analyzers` package holds diagnostics that a library passes on to the mods that reference it. It contains analyzers only and adds no code to a build. A mod does not install it directly; it arrives with the library.
+
+### S1IC050 - Direct game access outside a compiler build
+
+Some library members name a game type in their signature, such as a method that returns the game object behind a wrapper. The game type differs between Mono and IL2CPP, so a mod that calls such a member in an ordinary build only works on the runtime it was compiled for.
+
+```csharp
+ScheduleOne.NPCs.NPC gameNpc = npc.ToS1(); // S1IC050 in an ordinary build
+```
+
+The warning is reported for calls and method groups of methods that the library marked. It is not reported in a source compiler project, where the same source produces both runtimes, or inside the library that declares the member.
+
+| You want | Do this |
+| --- | --- |
+| One source for both runtimes | Build the mod as a [compiler project](compiler-adoption.md) and pair the library's two builds with `S1InteropNativeReference`. |
+| A separate build per runtime | Keep the call and suppress the warning with `<NoWarn>$(NoWarn);S1IC050</NoWarn>`. |
+| No dependency on game types | Use the library's wrapper members and remove the call. |
+
+A library opts in by declaring an attribute class named `DirectGameAccessAttribute`, in any namespace, and applying it to those methods:
+
+```csharp
+[AttributeUsage(AttributeTargets.Method, Inherited = false)]
+public sealed class DirectGameAccessAttribute : Attribute { }
+```
+
+It then references the package so that mods receive the analyzer too:
+
+```xml
+<PackageReference Include="S1Interop.Analyzers" Version="0.1.0-alpha.3" PrivateAssets="none" />
+```
+
+`PrivateAssets="none"` matters: by default NuGet keeps a library's analyzers and build files to itself.
 
 ## Earlier generator diagnostics
 

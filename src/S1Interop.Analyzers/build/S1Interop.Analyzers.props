@@ -1,0 +1,6 @@
+<Project>
+  <!-- Lets the analyzers see whether the S1Interop source compiler drives this build. -->
+  <ItemGroup>
+    <CompilerVisibleProperty Include="S1InteropCompilerRuntime" />
+  </ItemGroup>
+</Project>

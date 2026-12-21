@@ -55,6 +55,8 @@ internal sealed partial class S1InteropFixtureTests
         count++;
         PackageInfoMatchesPackageProjects();
         count++;
+        DirectGameAccessAnalyzerReportsOnlyOutsideCompilerBuilds();
+        count++;
         SourceInteropAnalyzerReportsIl2CppSourceRisks();
         count++;
         SourceInteropAnalyzerReportsHarmonyOverloadBindingRisk();
@@ -236,6 +238,8 @@ internal sealed partial class S1InteropFixtureTests
         CliHelpUsageLinesAreDocumented();
         count++;
         PackageInfoMatchesPackageProjects();
+        count++;
+        DirectGameAccessAnalyzerReportsOnlyOutsideCompilerBuilds();
         count++;
         SourceInteropAnalyzerReportsIl2CppSourceRisks();
         count++;

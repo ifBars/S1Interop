@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <PackageId>S1Interop.Analyzers</PackageId>
+    <Version>0.1.0-alpha.3</Version>
+    <Authors>ifBars</Authors>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <Description>Roslyn diagnostics for Schedule One mods and libraries that work with S1Interop. Emits no code.</Description>
+    <PackageTags>schedule-one;il2cpp;melonloader;modding;roslyn;analyzer</PackageTags>
+    <RepositoryUrl>https://github.com/ifBars/S1Interop</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/ifBars/S1Interop</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Analyzers reach mods through library packages, so stay loadable by older compilers than the generator needs. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE-MIT-0" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSING.md" Pack="true" PackagePath="\" />
+    <!-- buildTransitive carries the property to mods that get this package through a library such as S1API. -->
+    <None Include="build\S1Interop.Analyzers.props" Pack="true" PackagePath="build" />
+    <None Include="build\S1Interop.Analyzers.props" Pack="true" PackagePath="buildTransitive" />
+  </ItemGroup>
+
+</Project>

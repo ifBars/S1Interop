@@ -210,6 +210,15 @@ internal sealed partial class S1InteropFixtureTests
         Assert(
             string.Equals(generatorPropertyGroup.Element("Version")?.Value, S1InteropPackageInfo.GeneratorsPackageVersion, StringComparison.Ordinal),
             "S1InteropPackageInfo.GeneratorsPackageVersion should match the generator package project.");
+        XElement analyzerPropertyGroup = XDocument
+            .Load(Path.Combine(RepositoryRoot, "src", "S1Interop.Analyzers", "S1Interop.Analyzers.csproj"))
+            .Root!.Elements().First(element => element.Name.LocalName == "PropertyGroup");
+        Assert(
+            string.Equals(analyzerPropertyGroup.Element("PackageId")?.Value, S1InteropPackageInfo.AnalyzersPackageId, StringComparison.Ordinal),
+            "S1InteropPackageInfo.AnalyzersPackageId should match the analyzer package project.");
+        Assert(
+            string.Equals(analyzerPropertyGroup.Element("Version")?.Value, S1InteropPackageInfo.AnalyzersPackageVersion, StringComparison.Ordinal),
+            "S1InteropPackageInfo.AnalyzersPackageVersion should match the analyzer package project.");
         Assert(
             S1InteropPackageInfo.CreateLocalGeneratorsPackageVersion(new DateTimeOffset(2026, 7, 4, 1, 2, 3, 456, TimeSpan.Zero))
                 .StartsWith($"{S1InteropPackageInfo.GeneratorsPackageVersion}.local.", StringComparison.Ordinal),

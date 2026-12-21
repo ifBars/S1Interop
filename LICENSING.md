@@ -4,7 +4,7 @@ S1Interop uses two licenses. The tools are GPL-3.0-only. Everything S1Interop pu
 
 ## GPL-3.0-only: the tools
 
-The S1Interop command-line tool, the compiler, the core library, the `S1Interop.Generators` analyzer assembly, and their tests are licensed under the [GNU General Public License v3.0 only](LICENSE). If you modify and redistribute these tools, the GPL applies to your changes.
+The S1Interop command-line tool, the compiler, the core library, the `S1Interop.Generators` and `S1Interop.Analyzers` analyzer assemblies, and their tests are licensed under the [GNU General Public License v3.0 only](LICENSE). If you modify and redistribute these tools, the GPL applies to your changes.
 
 ## MIT-0: the runtime and generated output
 

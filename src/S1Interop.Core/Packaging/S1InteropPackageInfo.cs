@@ -6,7 +6,7 @@ namespace S1Interop.Core.Packaging;
 public static class S1InteropPackageInfo
 {
     /// <summary>
-    /// Gets the current alpha version used by the CLI and generator packages.
+    /// Gets the current alpha version used by the CLI, generator and analyzer packages.
     /// </summary>
     public const string AlphaPackageVersion = "0.1.0-alpha.3";
 
@@ -19,6 +19,16 @@ public static class S1InteropPackageInfo
     /// Gets the NuGet package ID for the S1Interop CLI tool package.
     /// </summary>
     public const string CliPackageId = "S1Interop";
+
+    /// <summary>
+    /// Gets the NuGet package ID for the analyzer-only package that libraries pass on to mods.
+    /// </summary>
+    public const string AnalyzersPackageId = "S1Interop.Analyzers";
+
+    /// <summary>
+    /// Gets the analyzer package version.
+    /// </summary>
+    public const string AnalyzersPackageVersion = AlphaPackageVersion;
 
     /// <summary>
     /// Gets the CLI tool package version.
