@@ -892,6 +892,9 @@ var tests = new (string Name, Action Test)[]
             "An unsupported native field traversal descriptor was silently accepted.");
     }),
     ("EventRepairProvenanceBindsOriginalAndReferenceImages", EventRepairPreparationTests.Run),
+    ("EventRepairAcceptsIndependentlyGeneratedWrapper", EventRepairInstallTests.AcceptsIndependentlyGeneratedWrapper),
+    ("EventRepairLeavesWorkingAccessorsAlone", EventRepairInstallTests.LeavesWorkingAccessorsAlone),
+    ("EventRepairRejectsMissingAccessor", EventRepairInstallTests.RejectsMissingAccessor),
     ("DelegateBridgeOwnershipRejectsIncompatibleRuntime", () => {
         const string source = """
             public static class Probe { public static int Run() {
