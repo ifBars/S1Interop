@@ -6,7 +6,9 @@ Compiler projects report most `S1IC` diagnostics through the pinned tool invoked
 
 ## Event repair startup failures
 
-`S1IC040` means the generated event repair cannot validate its runtime prerequisites. A wrapper hash or module-ID mismatch requires rebuilding the mod and its compiler-built dependencies against the installed, matching game versions, then deploying their matching `S1Interop.Runtime.dll`. An unavailable IL2CPP domain or unattached loader thread means the assembly initialized outside its supported game-loader context. These are startup failures; the runtime does not silently apply a repair to an unverified image.
+`S1IC040` means the generated event repair cannot validate its runtime prerequisites. A missing or ambiguous event accessor means the installed game differs from the one the mod was built for: rebuild the mod and its compiler-built dependencies against the current game version. An unavailable IL2CPP domain or unattached loader thread means the assembly initialized outside its supported game-loader context. These are startup failures; the runtime does not silently patch an accessor it cannot match.
+
+A message that expects a specific `MVID` or `SHA256` comes from the `S1Interop.Runtime.dll` of S1Interop 0.1.0 or earlier. That runtime rejected wrappers generated on another machine, even for the same game version. Install a newer `S1Interop.Runtime.dll`; the mod itself does not need a rebuild.
 
 ## Library diagnostics
 

@@ -53,7 +53,8 @@ internal static class CompilerCommand
             string[] targetPaths = ReadFileList(Required(options, "target-references"));
             if (options.TryGetValue("native-references", out string? nativeList))
                 NativeReferencePairs.Validate(authorPaths, ReadFileList(nativeList));
-            var repairPlans = EventRepairPreparation.Create(authorPaths, targetPaths);
+            var targetImages = EventRepairPreparation.ReadOriginals(targetPaths);
+            var repairPlans = EventRepairPreparation.Create(authorPaths, targetImages);
             var authorReferences = AuthoringReferences.Resolve(authorPaths);
             var author = CSharpCompilation.Create(options.GetValueOrDefault("assembly-name", "Mod"), trees,
                 authorReferences.References,
@@ -71,6 +72,7 @@ internal static class CompilerCommand
                 Console.Error.WriteLine(MissingSupportMetadata);
                 return 1;
             }
+            repairPlans = EventRepairPreparation.Reachable(repairPlans, result.Compilation, targetImages);
             if (repairPlans.Count != 0)
             {
                 result = result with { Compilation = result.Compilation.AddSyntaxTrees(EventRepairPreparation.Initializer(repairPlans,

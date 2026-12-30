@@ -895,6 +895,7 @@ var tests = new (string Name, Action Test)[]
     ("EventRepairAcceptsIndependentlyGeneratedWrapper", EventRepairInstallTests.AcceptsIndependentlyGeneratedWrapper),
     ("EventRepairLeavesWorkingAccessorsAlone", EventRepairInstallTests.LeavesWorkingAccessorsAlone),
     ("EventRepairRejectsMissingAccessor", EventRepairInstallTests.RejectsMissingAccessor),
+    ("EventRepairKeepsOnlyReachableAccessors", EventRepairReachabilityTests.Run),
     ("DelegateBridgeOwnershipRejectsIncompatibleRuntime", () => {
         const string source = """
             public static class Probe { public static int Run() {
