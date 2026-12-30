@@ -23,12 +23,13 @@ internal static class NativeEventRepairSource
                 private static readonly object Gate = new object();
                 private static readonly global::System.Collections.Concurrent.ConcurrentDictionary<global::System.Reflection.MethodBase, Entry> Entries =
                     new global::System.Collections.Concurrent.ConcurrentDictionary<global::System.Reflection.MethodBase, Entry>();
-                private static readonly global::System.Collections.Generic.Dictionary<global::System.Reflection.Module, string> Hashes =
-                    new global::System.Collections.Generic.Dictionary<global::System.Reflection.Module, string>();
                 private static readonly global::HarmonyLib.Harmony Patcher = new global::HarmonyLib.Harmony("S1Interop.Compiler.AtomicEvents");
                 private static global::System.IntPtr compareExchange;
                 private static bool staticStorageAvailable;
 
+                // Every player generates their own wrapper assemblies, so the build machine's image hash, module ID and method
+                // tokens match no other installation. Find the accessor by name and signature instead. The first parameters
+                // keep their place because released mods and runtimes share this signature.
                 public static void Install(string assemblyName, string sha256, string mvid, int token, string declaringType,
                     string fieldName, string callbackType, bool add, bool isStatic = false) {
                     lock (Gate) {
@@ -36,29 +37,7 @@ internal static class NativeEventRepairSource
                             global::Il2CppInterop.Runtime.IL2CPP.il2cpp_thread_current() == global::System.IntPtr.Zero)
                             throw new global::System.InvalidOperationException("S1IC040: Event repairs require an initialized IL2CPP domain and attached loader thread.");
                         var assembly = global::System.Reflection.Assembly.Load(assemblyName);
-                        var module = assembly.ManifestModule;
-                        if (module.ModuleVersionId != new global::System.Guid(mvid))
-                            throw new global::System.InvalidOperationException("S1IC040: Rebuild against the installed wrapper module: " + assemblyName +
-                                ". Expected MVID " + mvid + "; loaded " + module.ModuleVersionId + ".");
-                        string hash;
-                        if (!Hashes.TryGetValue(module, out hash)) {
-                            if (global::System.String.IsNullOrEmpty(assembly.Location))
-                                throw new global::System.NotSupportedException("S1IC040: Event repair cannot verify an in-memory wrapper image: " + assemblyName);
-                            using (var stream = global::System.IO.File.OpenRead(assembly.Location))
-                            using (var algorithm = global::System.Security.Cryptography.SHA256.Create())
-                                hash = global::System.BitConverter.ToString(algorithm.ComputeHash(stream)).Replace("-", "");
-                            Hashes.Add(module, hash);
-                        }
-                        if (hash != sha256) throw new global::System.InvalidOperationException("S1IC040: Rebuild against the installed wrapper image: " + assemblyName +
-                            ". Expected SHA256 " + sha256 + "; loaded " + hash + ".");
-                        var method = module.ResolveMethod(token) as global::System.Reflection.MethodInfo;
-                        var parameters = method == null ? null : method.GetParameters();
-                        if (method == null || method.IsStatic != isStatic || method.ContainsGenericParameters || method.DeclaringType.IsGenericType || method.ReturnType != typeof(void) ||
-                            method.DeclaringType.FullName != declaringType || method.Name != (add ? "add_" : "remove_") + fieldName ||
-                            parameters.Length != 1 || TypeName(parameters[0].ParameterType) != callbackType ||
-                            !typeof(global::Il2CppSystem.Delegate).IsAssignableFrom(parameters[0].ParameterType) ||
-                            !isStatic && !typeof(global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase).IsAssignableFrom(method.DeclaringType))
-                            throw new global::System.InvalidOperationException("Event repair target signature mismatch.");
+                        var method = FindAccessor(assembly, declaringType, (add ? "add_" : "remove_") + fieldName, callbackType, isStatic);
                         Entry existing;
                         if (Entries.TryGetValue(method, out existing)) {
                             if (existing.Failed) throw new global::System.InvalidOperationException("A previous event repair installation failed.");
@@ -66,8 +45,10 @@ internal static class NativeEventRepairSource
                                 throw new global::System.InvalidOperationException("Conflicting event repair descriptors.");
                             return;
                         }
+                        // An accessor that this installation's generator did restore needs no repair.
+                        if (!IsFailedUnstripping(method)) return;
                         var klass = global::Il2CppInterop.Runtime.Il2CppClassPointerStore.GetNativeClassPointer(method.DeclaringType);
-                        var callbackClass = global::Il2CppInterop.Runtime.Il2CppClassPointerStore.GetNativeClassPointer(parameters[0].ParameterType);
+                        var callbackClass = global::Il2CppInterop.Runtime.Il2CppClassPointerStore.GetNativeClassPointer(method.GetParameters()[0].ParameterType);
                         if (klass == global::System.IntPtr.Zero || callbackClass == global::System.IntPtr.Zero)
                             throw new global::System.NotSupportedException("Event repair native class metadata is unavailable.");
                         var field = global::Il2CppInterop.Runtime.IL2CPP.il2cpp_class_get_field_from_name(klass, fieldName);
@@ -103,6 +84,42 @@ internal static class NativeEventRepairSource
                             throw;
                         }
                     }
+                }
+
+                private static global::System.Reflection.MethodInfo FindAccessor(global::System.Reflection.Assembly assembly, string declaringType,
+                    string accessor, string callbackType, bool isStatic) {
+                    var owner = assembly.GetType(declaringType, false);
+                    global::System.Reflection.MethodInfo match = null;
+                    if (owner != null && !owner.IsGenericType &&
+                        (isStatic || typeof(global::Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase).IsAssignableFrom(owner)))
+                        foreach (var candidate in owner.GetMethods(global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.Static |
+                            global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.DeclaredOnly)) {
+                            if (candidate.Name != accessor || candidate.IsStatic != isStatic || candidate.ContainsGenericParameters ||
+                                candidate.ReturnType != typeof(void)) continue;
+                            var parameters = candidate.GetParameters();
+                            if (parameters.Length != 1 || TypeName(parameters[0].ParameterType) != callbackType ||
+                                !typeof(global::Il2CppSystem.Delegate).IsAssignableFrom(parameters[0].ParameterType)) continue;
+                            if (match != null) throw new global::System.InvalidOperationException("S1IC040: The installed wrapper " + assembly.FullName +
+                                " declares " + declaringType + "." + accessor + "(" + callbackType + ") more than once.");
+                            match = candidate;
+                        }
+                    if (match == null) throw new global::System.InvalidOperationException("S1IC040: The installed wrapper " + assembly.FullName +
+                        " has no matching event accessor " + declaringType + "." + accessor + "(" + callbackType + "). Rebuild against the installed game version.");
+                    return match;
+                }
+
+                // Matches the body that build-time planning recognizes: ldstr, newobj, throw and an optional unreachable ret.
+                private static bool IsFailedUnstripping(global::System.Reflection.MethodInfo method) {
+                    var body = method.GetMethodBody();
+                    var il = body == null || body.ExceptionHandlingClauses.Count != 0 ? null : body.GetILAsByteArray();
+                    if (il == null) return false;
+                    int start = 0;
+                    while (start < il.Length && il[start] == 0x00) start++;
+                    int length = il.Length - start;
+                    if (length != 11 && (length != 12 || il[start + 11] != 0x2A)) return false;
+                    if (il[start] != 0x72 || il[start + 5] != 0x73 || il[start + 10] != 0x7A) return false;
+                    return method.Module.ResolveString(global::System.BitConverter.ToInt32(il, start + 1)) == "Method unstripping failed" &&
+                        method.Module.ResolveMethod(global::System.BitConverter.ToInt32(il, start + 6)).DeclaringType == typeof(global::System.NotSupportedException);
                 }
 
                 private static string TypeName(global::System.Type type) {

@@ -6,11 +6,14 @@ using S1Interop.Compiler;
 
 internal static class EventRepairPreparation
 {
-    internal static IReadOnlyList<AtomicEventRepairPlan> Create(IEnumerable<string> authors, IEnumerable<string> targets)
+    internal static IReadOnlyList<AtomicEventRepairPlan> Create(IEnumerable<string> authors, IEnumerable<string> targets) =>
+        Create(authors, ReadOriginals(targets));
+
+    internal static IReadOnlyList<AtomicEventRepairPlan> Create(IEnumerable<string> authors, IReadOnlyDictionary<string, byte[]> targets)
     {
         var originals = ReadOriginals(authors);
         var plans = new List<AtomicEventRepairPlan>();
-        foreach (var target in ReadOriginals(targets))
+        foreach (var target in targets)
         {
             if (!originals.TryGetValue(target.Key, out byte[]? author)) continue;
             var plan = AtomicEventRepairPlan.Create(author, target.Value);
@@ -19,7 +22,16 @@ internal static class EventRepairPreparation
         return plans.OrderBy(p => p.TargetAssembly, StringComparer.Ordinal).ToArray();
     }
 
-    private static Dictionary<string, byte[]> ReadOriginals(IEnumerable<string> paths)
+    /// <summary>Keeps the repairs the lowered mod can reach. Source that does not emit keeps every plan and reports its own errors.</summary>
+    internal static IReadOnlyList<AtomicEventRepairPlan> Reachable(IReadOnlyList<AtomicEventRepairPlan> plans, Compilation mod,
+        IReadOnlyDictionary<string, byte[]> targets)
+    {
+        if (plans.Count == 0) return plans;
+        using var image = new MemoryStream();
+        return mod.Emit(image).Success ? EventRepairReachability.Select(image.ToArray(), targets, plans) : plans;
+    }
+
+    internal static Dictionary<string, byte[]> ReadOriginals(IEnumerable<string> paths)
     {
         var result = new Dictionary<string, byte[]>(StringComparer.Ordinal);
         foreach (string path in paths)
